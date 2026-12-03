@@ -71,11 +71,11 @@
 
   .bar-progress { display: flex; align-items: center; gap: 4px; margin: 12px 0 24px; padding: 0 6px; }
   .bar-line { flex: 1; height: 3px; background: var(--line); border-radius: 2px; min-width: 2px; }
-  .plate { position: relative; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); flex-shrink: 0; cursor: pointer; transition: all 0.2s ease; padding: 0; -webkit-appearance: none; appearance: none; }
-  .plate::after { content: ""; position: absolute; inset: -11px -5px; }
+  .plate { position: relative; width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); flex-shrink: 0; cursor: pointer; transition: all 0.2s ease; padding: 0; -webkit-appearance: none; appearance: none; }
+  .plate::after { content: ""; position: absolute; inset: -11px -4px; }
   .plate.partial { border-color: var(--amber); background: rgba(232,163,61,0.25); }
   .plate.done { background: var(--steel); border-color: var(--steel); }
-  .plate.current { width: 21px; height: 21px; border-color: var(--iron); box-shadow: 0 0 0 3px rgba(198,61,47,0.3); }
+  .plate.current { width: 19px; height: 19px; border-color: var(--iron); box-shadow: 0 0 0 3px rgba(198,61,47,0.3); }
   .plate.current:not(.done):not(.partial) { background: var(--iron-fill); }
   .plate.finish { border-radius: 4px; border-style: dashed; }
   .plate.finish.current { background: var(--amber); border-color: var(--amber); border-style: solid; }
@@ -113,16 +113,17 @@
   .explain { font-size: 14.5px; line-height: 1.6; margin: 0 0 4px; }
   .cue { font-size: 13.5px; line-height: 1.6; color: var(--text-dim); border-left: 2px solid var(--line); padding-left: 12px; margin-top: 12px; }
 
+  .kg-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .kg-row label { font-size: 12.5px; color: var(--text-dim); line-height: 1.3; }
+  .kg-row .set-input { flex: 0 0 110px; width: 110px; }
+
   .set-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .set-num { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); width: 52px; flex-shrink: 0; }
+  .set-num { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); flex: 1; min-width: 0; }
   .set-input { flex: 1 1 0; min-width: 0; width: 100%; background: var(--surface-input); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font-family: var(--font-mono); font-size: 16px; padding: 10px 4px; text-align: center; }
   .set-input::placeholder { color: #7d766a; }
   .set-input:focus { border-color: var(--steel); outline: none; }
-  .set-x { color: var(--text-dim); font-size: 13px; width: 8px; text-align: center; flex-shrink: 0; }
-  .set-h { flex: 1 1 0; min-width: 0; text-align: center; font-size: 10.5px; letter-spacing: 0.12em; color: var(--text-dim); text-transform: uppercase; }
-  .set-h.btn-col { flex: 1.15 1 0; }
-  .set-head { margin-bottom: 4px; }
-  .set-toggle { flex: 1.15 1 0; min-width: 0; background: var(--surface-input); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 13.5px; padding: 12px 4px; border-radius: var(--radius); cursor: pointer; transition: all 0.15s ease; }
+  .set-x { color: var(--text-dim); font-size: 13px; text-align: center; flex-shrink: 0; }
+  .set-toggle { flex: 0 0 120px; min-width: 0; background: var(--surface-input); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 13.5px; padding: 12px 4px; border-radius: var(--radius); cursor: pointer; transition: all 0.15s ease; }
   .set-toggle:hover { border-color: var(--steel); }
   .set-toggle.done { background: rgba(106,158,92,0.18); border-color: var(--green); color: var(--green); }
   .set-row.done .set-input { border-color: rgba(127,181,111,0.45); }
@@ -264,7 +265,6 @@
 
   @media (max-width: 360px) {
     .card { padding: 24px 14px; }
-    .set-num { width: 44px; font-size: 11.5px; }
     .timer-text { display: none; }
     .mini-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -282,7 +282,7 @@
   <div class="top">
     <button class="head-btn left" id="histBtn" aria-label="Geschiedenis">📊</button>
     <button class="head-btn right" id="gearBtn" aria-label="Instellingen">⚙</button>
-    <p class="eyebrow" id="eyebrow">4-daagse split</p>
+    <p class="eyebrow" id="eyebrow">5-daagse split</p>
     <h1>Trainingsschema</h1>
   </div>
 
@@ -293,7 +293,7 @@
     <p class="day-focus" id="dayFocus"></p>
     <div class="bar-progress" id="barProgress"></div>
     <div class="card" id="card"></div>
-    <p class="legend">🔥 elke set tot falen · 📊 geschiedenis · ⚙ instellingen · v12</p>
+    <p class="legend">🔥 elke set tot falen · 📊 geschiedenis · ⚙ instellingen · v13</p>
   </div>
 
   <div id="settingsArea" style="display:none;"></div>
@@ -347,7 +347,7 @@ function fmtTime(ts) { try { return new Date(ts).toLocaleTimeString("nl-NL", { h
 function parseNum(v) { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; }
 function fmtNum(n) { try { return Math.round(n).toLocaleString("nl-NL"); } catch (e) { return String(Math.round(n)); } }
 function fmtKg(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
-function fmtSet(s) { if (s.kg && s.reps) return s.kg + "×" + s.reps; if (s.reps) return s.reps + " reps"; if (s.kg) return s.kg + " kg"; return "✓"; }
+function fmtSet(s) { if (s.min) return s.min + " min"; if (s.kg && s.reps) return s.kg + "×" + s.reps; if (s.reps) return s.reps + " reps"; if (s.kg) return s.kg + " kg"; return "✓"; }
 function fmtClock(sec) { return Math.floor(sec / 60) + ":" + pad2(sec % 60); }
 function weekKey(s) { const d = parseDate(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dateStr(d); }
 function isHM(s) { return /^\d\d:\d\d$/.test(String(s || "")); }
@@ -363,7 +363,7 @@ function scrollTop() {
 }
 
 /* ============ Content ============ */
-const ICON_OPTIONS = ["press","pull","fly","curl","extension","squat","hinge","raise"];
+const ICON_OPTIONS = ["press","pull","fly","curl","extension","squat","hinge","raise","cardio"];
 const ICONS = {
   press: '<line x1="4" y1="12" x2="18" y2="12"/><polyline points="13,6 19,12 13,18"/>',
   pull: '<line x1="6" y1="12" x2="20" y2="12"/><polyline points="11,6 5,12 11,18"/>',
@@ -372,7 +372,8 @@ const ICONS = {
   extension: '<path d="M6 6 Q6 19 18 19"/><polyline points="13,21 18,19 15,15"/>',
   squat: '<line x1="12" y1="4" x2="12" y2="20"/><polyline points="7,9 12,4 17,9"/><polyline points="7,15 12,20 17,15"/>',
   hinge: '<path d="M8 4 L8 13 L17 21"/><circle cx="8" cy="3" r="1.6" fill="currentColor" stroke="none"/>',
-  raise: '<line x1="12" y1="19" x2="12" y2="6"/><polyline points="7,10 12,5 17,10"/>'
+  raise: '<line x1="12" y1="19" x2="12" y2="6"/><polyline points="7,10 12,5 17,10"/>',
+  cardio: '<polyline points="3,13 8,13 10,7 14,18 16,13 21,13"/>'
 };
 function iconSvg(pattern) {
   const p = ICONS[pattern] || ICONS.press;
@@ -381,302 +382,515 @@ function iconSvg(pattern) {
 
 /* Verhoog SCHEMA_REV elke keer dat DEFAULT_DATA verandert: dan laadt de app het nieuwe schema
    in plaats van het schema dat nog in de browser is opgeslagen. Logs en geschiedenis blijven bewaard. */
-const SCHEMA_REV = 4;
+const SCHEMA_REV = 5;
 
-/* Alle oefeningen: 3 sets, elke set tot spierfalen. De reps zijn een richtlijn. */
+/* Helpers om het schema compact te schrijven.
+   E = oefening, A = alternatief, C = cardio. Alle sets zijn tot spierfalen, de reps zijn een richtlijn. */
+const E = (id, name, muscle, pattern, reps, rest, explain, cue, alts) => ({ id: id, name: name, muscle: muscle, pattern: pattern, sets: 3, repsLabel: reps, fail: true, rest: rest, explain: explain, cue: cue, alternates: alts || [] });
+const A = (name, explain, cue, reps) => ({ name: name, explain: explain, cue: cue, repsLabel: reps || "" });
+const C = (id, name, explain, cue, alts) => ({ id: id, name: name, muscle: "Cardio — cooling down", pattern: "cardio", cardio: true, sets: 1, repsLabel: "10-12 min", fail: true, rest: 0, explain: explain, cue: cue, alternates: alts || [] });
+const CARDIO_ALTS = {
+  stairs: [A("Treadmill Run", "Rustig hardlopen op de loopband als cooling down.", "Praat-tempo, adem door je neus."), A("Treadmill Incline Walk", "Wandelen op een flinke helling, rustig tempo.", "Niet vasthouden aan de leuning.")],
+  run: [A("Stairmaster", "Traplopen op de machine, tempo zo dat je kunt blijven doorgaan.", "Rechtop blijven, niet leunen op de leuning."), A("Treadmill Incline Walk", "Wandelen op een flinke helling, rustig tempo.", "Niet vasthouden aan de leuning.")],
+  walk: [A("Stationary Bike", "Rustig fietsen als cooling down, zonder belasting op je benen.", "Hoge trapfrequentie, lichte weerstand."), A("Stairmaster", "Traplopen op de machine, rustig tempo.", "Rechtop blijven.")]
+};
+
 const DEFAULT_DATA = [
-  /* ---------------- DAG 1: Back & Arms + abs ---------------- */
-  { key: "d1", name: "Back & Arms", focus: "Pull, 1e keer deze week: pull-ups, biceps, triceps + abs. Elke set tot falen.", exercises: [
-    { id:"d1e1", name:"Pull-up", muscle:"Back — Latissimus dorsi", pattern:"pull", sets:3, repsLabel:"6-10", fail:true, rest:100,
-      explain:"Hangend aan een stang trek je jezelf op tot je kin boven de stang komt, zonder ondersteuning. Traint je lats, de brede rugspier die je rug een V-vorm geeft. Op dag 4 komt de pull-up terug.",
-      cue:"Volledig uithangen onderaan, trek je ellebogen naar je heupen, geen zwaai.",
-      alternates:[{name:"Lat Pulldown", repsLabel:"8-10", explain:"Zelfde trekbeweging maar zittend aan de kabel, voor als de pull-up stang bezet is of je de herhalingen niet meer haalt.", cue:"Trek met je ellebogen naar beneden, niet met je handen."}] },
-    { id:"d1e2", name:"Seated Cable Row", muscle:"Back — Rhomboids & Trapezius", pattern:"pull", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Zittend trek je een handvat horizontaal naar je buik. Traint de spieren tussen je schouderbladen.",
-      cue:"Schouderbladen samentrekken op het eind, romp stil houden.",
-      alternates:[{name:"Chest-Supported Row", explain:"Zelfde trekbeweging maar met je borst ondersteund, zodat je geen momentum uit je onderrug kunt gebruiken.", cue:"Ellebogen naar achteren trekken, schouderbladen samenknijpen."}] },
-    { id:"d1e3", name:"Single-Arm Dumbbell Row", muscle:"Back — Lats & Rhomboids", pattern:"pull", sets:3, repsLabel:"10-12 p/arm", fail:true, rest:100,
-      explain:"Met knie en hand op een bank steunend trek je een dumbbell met de andere arm omhoog naar je heup. Handig om links-rechts verschillen weg te werken.",
-      cue:"Elleboog langs je lichaam omhoog trekken, romp blijft vlak.",
-      alternates:[{name:"T-Bar Row", repsLabel:"10-12", explain:"Een zwaardere, tweehandige variant met een stang tussen je benen, meer totale belasting per set.", cue:"Rug plat, trek de stang naar je onderbuik."}] },
-    { id:"d1e4", name:"Straight-Arm Pulldown", muscle:"Back — Lats, finisher", pattern:"pull", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Met gestrekte armen duw je een kabelstang van boven naar beneden. Isoleert puur je lats zonder hulp van je armen.",
-      cue:"Armen blijven vrijwel gestrekt, beweging komt uit je schouders.",
-      alternates:[{name:"Cable Pullover", explain:"Vergelijkbare rekbeweging maar dan liggend of staand met de kabel over je hoofd, iets langere rek op de lat.", cue:"Ellebogen licht gebogen, boog van boven je hoofd naar je heupen."}] },
-    { id:"d1e5", name:"Barbell Curl", muscle:"Biceps brachii", pattern:"curl", sets:3, repsLabel:"8-10", fail:true, rest:100,
-      explain:"Staand curl je een stang vanaf gestrekte armen omhoog naar je schouders. De basisoefening voor bicepskracht.",
-      cue:"Ellebogen dicht tegen je lichaam, geen zwaai met je heupen.",
-      alternates:[{name:"EZ-Bar Curl", explain:"Zelfde beweging met een gebogen stang, vriendelijker voor je polsen.", cue:"Zelfde uitvoering als de barbell curl."}] },
-    { id:"d1e6", name:"Incline Dumbbell Curl", muscle:"Biceps brachii — lange kop", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Op een schuine bank hangen je armen recht naar beneden vanuit je schouders. Doordat je biceps hier al uitgerekt start, spreekt deze curl vooral de lange kop van je biceps extra aan.",
-      cue:"Ellebogen blijven naast je lichaam, niet naar voren bewegen tijdens het curlen.",
-      alternates:[{name:"Cable Curl", explain:"Zelfde curl-beweging maar aan een kabelmachine, met constante spanning door de hele beweging.", cue:"Ellebogen dicht bij je lichaam, rustig omhoog en omlaag bewegen."}] },
-    { id:"d1e7", name:"Tricep Rope Pushdown", muscle:"Triceps brachii", pattern:"extension", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Bij de kabelmachine duw je een touw-handvat vanaf borsthoogte naar beneden en spreid je de uiteinden onderaan.",
-      cue:"Ellebogen blijven op dezelfde plek, alleen je onderarm beweegt.",
-      alternates:[{name:"V-Bar Pushdown", explain:"Zelfde beweging met een vaste V-vormige stang in plaats van een touw.", cue:"Ellebogen naast je lichaam, stang volledig naar beneden duwen."}] },
-    { id:"d1e8", name:"Cable Crunch", muscle:"Abs — Rectus abdominis", pattern:"curl", sets:3, repsLabel:"10-15", fail:true, rest:100,
-      explain:"Knielend onder een kabelmachine met een touw bij je hoofd rol je je romp op richting je heupen. Je kunt het gewicht net als bij elke andere oefening opbouwen, daarom is dit de beste progressieve buikoefening.",
-      cue:"Rond je rug en trek je ribben naar je bekken, heupen blijven stil, niet met je armen trekken.",
-      alternates:[{name:"Machine Crunch", explain:"Zelfde beweging in een buikmachine, als de kabelmachine bezet is.", cue:"Rustig oprollen, onderaan even knijpen."}] },
-    { id:"d1e9", name:"Hanging Leg Raise", muscle:"Abs — onderbuik & heupbuigers", pattern:"raise", sets:3, repsLabel:"10-15", fail:true, rest:100,
-      explain:"Hangend aan de pull-up stang til je je benen (gebogen of gestrekt) op tot heuphoogte of hoger. Traint vooral het onderste deel van je buik.",
-      cue:"Geen zwaai, kantel je bekken omhoog zodat je buik werkt en niet alleen je heupbuigers.",
-      alternates:[{name:"Captain's Chair Leg Raise", explain:"Zelfde beweging met je armen op steunen, handig als je grip na de rug- en bicepsoefeningen op is.", cue:"Rug tegen de leuning, knieën oprollen richting je borst."}] }
+  /* ---------------- DAG 1: Chest & Arms ---------------- */
+  { key: "w1", name: "Chest & Arms", focus: "Borst 1e keer + armen 1e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+    E("w1e1","Smith Machine Bench Press","Chest — Pectoralis major","press","6-8",100,
+      "Zelfde drukbeweging als een gewone bench press, maar de stang loopt vast in een geleide baan. Handiger in een drukke gym omdat je geen spotter nodig hebt.",
+      "Schouderbladen naar elkaar getrokken, stang gecontroleerd laten zakken tot net boven je borst.",
+      [A("Barbell Bench Press","De vrije-gewicht versie op een platte bank. Meer stabilisatie nodig en vaak een spotter.","Grip iets breder dan schouderbreedte, stang naar je borst laten zakken.")]),
+    E("w1e2","Incline Smith Machine Press","Chest — bovenste borstspier","press","8-10",100,
+      "Zet de bank schuin (30-45°) onder de smith machine. De nadruk verschuift naar het bovenste deel van je borst.",
+      "Stang gecontroleerd naar je bovenborst laten zakken, schouderbladen naar elkaar.",
+      [A("Incline Machine Chest Press","Dezelfde schuine drukbeweging in een gefixeerde machine.","Rug en hoofd tegen de rugleuning, handvatten naar voren drukken.")]),
+    E("w1e3","Incline Dumbbell Press","Chest — bovenste borstspier","press","8-10",100,
+      "Zelfde hoek als de smith machine, maar met dumbbells. Je armen werken los van elkaar, dus je corrigeert links-rechts verschillen.",
+      "Lichte boog, bovenaan de dumbbells niet tegen elkaar laten klappen.",
+      [A("Flat Dumbbell Press","Dumbbells op een platte bank, meer nadruk op het midden van je borst.","Ellebogen iets schuin naar buiten, laat zakken tot een diepe rek.")]),
+    E("w1e4","Cable Fly (mid height)","Chest — Pectoralis major","fly","12-15",75,
+      "Je staat tussen twee kabelmachines en trekt de handvatten in een boog voor je lichaam samen. Isoleert je borst zonder hulp van je triceps.",
+      "Lichte buiging in de ellebogen, beweging komt uit je borst.",
+      [A("Pec Deck Fly","Zelfde effect maar in een vaste machine, makkelijker om op de spanning te focussen.","Armsteunen voor je lichaam samenbrengen, schouders laag houden.")]),
+    E("w1e5","Push-up","Chest — finisher","press","max reps",75,
+      "Gewone push-up op lichaamsgewicht als afsluiter van je borst. Ga door tot je geen nette herhaling meer haalt.",
+      "Lichaam in één lijn van hoofd tot hak, borst tot vlak boven de grond.",
+      [A("Weighted Push-up","Zelfde oefening met een schijf op je bovenrug, voor als je op lichaamsgewicht te veel herhalingen haalt.","Schijf laten plaatsen tussen je schouderbladen.","max reps"),A("Incline Push-up","Handen op een bank of stang, waardoor de oefening lichter wordt.","Lichaam in één lijn, borst naar de bank brengen.","max reps")]),
+    E("w1e6","Tricep Rope Pushdown","Triceps brachii","extension","10-12",75,
+      "Bij de kabelmachine duw je een touw-handvat vanaf borsthoogte naar beneden en spreid je de uiteinden onderaan.",
+      "Ellebogen blijven op dezelfde plek, alleen je onderarm beweegt.",
+      [A("V-Bar Pushdown","Zelfde beweging met een vaste V-vormige stang in plaats van een touw.","Ellebogen naast je lichaam, stang volledig naar beneden duwen.")]),
+    E("w1e7","Reverse-Grip Cable Pushdown","Triceps — mediale kop","extension","10-12",75,
+      "Pushdown met een ondergrip (handpalmen omhoog) aan een rechte stang. Verschuift de belasting naar de mediale kop van je triceps, anders dan de rope pushdown.",
+      "Ellebogen tegen je zij, polsen recht, onderaan volledig strekken.",
+      [A("Single-Arm Reverse Pushdown","Zelfde ondergrip met één arm tegelijk, zodat je links en rechts apart tot falen gaat.","Elleboog blijft vast, alleen je onderarm beweegt.","10-12 p/arm")]),
+    E("w1e8","Overhead Cable Tricep Extension","Triceps — lange kop","extension","10-12",75,
+      "Met je rug naar de kabelmachine strek je een touw-handvat van achter je hoofd naar boven. Richt zich op de lange kop van je triceps.",
+      "Ellebogen wijzen naar voren en blijven naast je hoofd.",
+      [A("Dumbbell Overhead Extension","Zelfde beweging met één of twee dumbbells in plaats van kabel.","Ellebogen dicht bij je hoofd, gewicht achter je nek laten zakken.")]),
+    E("w1e9","Barbell Curl","Biceps brachii","curl","8-10",75,
+      "Staand curl je een stang vanaf gestrekte armen omhoog naar je schouders. De basisoefening voor bicepskracht.",
+      "Ellebogen dicht tegen je lichaam, geen zwaai met je heupen.",
+      [A("EZ-Bar Curl","Zelfde beweging met een gebogen stang, vriendelijker voor je polsen.","Zelfde uitvoering als de barbell curl.")]),
+    E("w1e10","Incline Dumbbell Curl","Biceps brachii — lange kop","curl","10-12",75,
+      "Op een schuine bank hangen je armen recht naar beneden vanuit je schouders. Je biceps start uitgerekt, dus de lange kop werkt extra.",
+      "Ellebogen blijven naast je lichaam, niet naar voren bewegen tijdens het curlen.",
+      [A("Cable Curl","Zelfde curl-beweging aan een kabelmachine, met constante spanning.","Ellebogen dicht bij je lichaam, rustig omhoog en omlaag.")]),
+    C("w1e11","Stairmaster","Cooling down op de stairmaster. Rustig tempo waarbij je kunt blijven doorgaan, 10 tot 12 minuten.","Rechtop blijven, niet leunen op de leuning.", CARDIO_ALTS.stairs)
   ]},
 
-  /* ---------------- DAG 2: Chest & Shoulders + 1 bicep + 1 tricep ---------------- */
-  { key: "d2", name: "Chest & Shoulders", focus: "Push, 1e keer deze week: 2x smith machine, push-ups + 1 bicep en 1 tricep. Elke set tot falen.", exercises: [
-    { id:"d2e1", name:"Smith Machine Bench Press", muscle:"Chest — Pectoralis major", pattern:"press", sets:3, repsLabel:"6-8", fail:true, rest:100,
-      explain:"Zelfde drukbeweging als een gewone bench press, maar de stang loopt vast in een geleide baan. Handiger in een drukke gym omdat je geen vrije bank met stang hoeft te vinden of op een spotter hoeft te wachten.",
-      cue:"Schouderbladen naar elkaar getrokken, stang gecontroleerd laten zakken tot net boven je borst.",
-      alternates:[{name:"Barbell Bench Press", explain:"De vrije-gewicht versie op een platte bank. Traint dezelfde borstspier, maar vraagt meer stabilisatie en vaak een spotter of rek.", cue:"Grip iets breder dan schouderbreedte, stang naar je borst laten zakken."}] },
-    { id:"d2e2", name:"Incline Smith Machine Press", muscle:"Chest — bovenste borstspier", pattern:"press", sets:3, repsLabel:"8-10", fail:true, rest:100,
-      explain:"Zet de bank schuin (30-45°) onder de smith machine. Zelfde drukbeweging als de vorige oefening, maar de nadruk verschuift naar het bovenste deel van je borst. Je kunt bij hetzelfde apparaat blijven.",
-      cue:"Stang gecontroleerd naar je bovenborst laten zakken, schouderbladen naar elkaar.",
-      alternates:[{name:"Incline Dumbbell Press", explain:"Zelfde hoek met dumbbells, als de smith machine bezet is. Vraagt iets meer stabilisatie.", cue:"Lichte boog, bovenaan de dumbbells niet tegen elkaar laten klappen."}] },
-    { id:"d2e3", name:"Cable Fly (mid height)", muscle:"Chest — Pectoralis major", pattern:"fly", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Je staat tussen twee kabelmachines en trekt de handvatten in een boog voor je lichaam samen. Isoleert je borst zonder hulp van je triceps.",
-      cue:"Lichte buiging in de ellebogen, beweging komt uit je borst.",
-      alternates:[{name:"Pec Deck Fly", explain:"Zelfde effect maar in een vaste machine, makkelijker om op de spanning te focussen.", cue:"Armsteunen voor je lichaam samenbrengen, schouders laag houden."}] },
-    { id:"d2e4", name:"Push-up", muscle:"Chest — finisher", pattern:"press", sets:3, repsLabel:"max reps", fail:true, rest:100,
-      explain:"Gewone push-up op lichaamsgewicht als afsluiter van je borst. Ga door tot je geen nette herhaling meer haalt. Op dag 4 komen de push-ups terug.",
-      cue:"Lichaam in één lijn van hoofd tot hak, borst tot vlak boven de grond.",
-      alternates:[{name:"Weighted Push-up", repsLabel:"max reps", explain:"Zelfde oefening met een schijf op je bovenrug, voor als je op lichaamsgewicht te veel herhalingen haalt.", cue:"Schijf laten plaatsen tussen je schouderbladen, zelfde uitvoering."},{name:"Incline Push-up", repsLabel:"max reps", explain:"Handen op een bank of stang, waardoor de oefening lichter wordt. Handig als je borst al leeg is.", cue:"Lichaam in één lijn, borst naar de bank brengen."}] },
-    { id:"d2e5", name:"Seated Dumbbell Shoulder Press", muscle:"Shoulders — voorste deltaspier", pattern:"press", sets:3, repsLabel:"8-10", fail:true, rest:100,
-      explain:"Zittend druk je twee dumbbells vanaf schouderhoogte recht omhoog. De basisoefening voor schouderkracht.",
-      cue:"Rugleuning gebruiken voor steun, dumbbells niet volledig laten botsen boven je hoofd.",
-      alternates:[{name:"Machine Shoulder Press", explain:"Zelfde beweging in een gefixeerde machine, iets minder stabilisatiewerk nodig.", cue:"Rug plat tegen de rugleuning, handvatten recht omhoog drukken."}] },
-    { id:"d2e6", name:"Cable Lateral Raise", muscle:"Shoulders — zijkant deltaspier", pattern:"fly", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Je trekt een kabelhandvat van je zij naar schouderhoogte, zijwaarts van je lichaam af. Isoleert de zijkant van je schouder.",
-      cue:"Til met je schouder, niet met je pols.",
-      alternates:[{name:"Dumbbell Lateral Raise", explain:"Zelfde beweging met dumbbells in plaats van kabel, weerstand voelt anders verdeeld.", cue:"Lichte buiging in de ellebogen, til tot schouderhoogte."}] },
-    { id:"d2e7", name:"Cable Front Raise", muscle:"Shoulders — voorste deltaspier", pattern:"raise", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Je trekt een kabelhandvat vanaf voor je lichaam recht omhoog tot schouderhoogte. Isoleert het voorste deel van je schouder.",
-      cue:"Geen zwaai vanuit je onderrug, beweging puur uit je schouder.",
-      alternates:[{name:"Dumbbell Front Raise", explain:"Zelfde beweging met een dumbbell, iets meer stabilisatie nodig dan met de kabel.", cue:"Arm bijna gestrekt omhoog brengen tot schouderhoogte."}] },
-    { id:"d2e8", name:"Cable Curl", muscle:"Biceps brachii", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Aan een lage kabel met een rechte stang of EZ-stang curl je het gewicht omhoog naar je schouders. Je biceps houdt de hele beweging spanning, ook bovenin.",
-      cue:"Ellebogen dicht tegen je lichaam, geen zwaai met je romp.",
-      alternates:[{name:"Dumbbell Curl", explain:"Zelfde beweging met dumbbells, eventueel om en om.", cue:"Ellebogen vast naast je lichaam, rustig laten zakken."}] },
-    { id:"d2e9", name:"EZ-Bar Skull Crusher", muscle:"Triceps brachii — lange kop", pattern:"extension", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Liggend op een bank laat je een EZ-stang gecontroleerd naar je voorhoofd zakken en strek je je armen weer. Zware triceps-isolatie met veel rek.",
-      cue:"Bovenarmen blijven loodrecht, alleen je ellebogen scharnieren.",
-      alternates:[{name:"Dumbbell Skull Crusher", explain:"Zelfde beweging met twee dumbbells, vriendelijker voor je polsen.", cue:"Dumbbells naast je hoofd laten zakken, ellebogen naar voren."}] }
+  /* ---------------- DAG 2: Back & Abs ---------------- */
+  { key: "w2", name: "Back & Abs", focus: "Rug 1e keer + buik 1e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+    E("w2e1","Pull-up","Back — Latissimus dorsi","pull","6-10",100,
+      "Hangend aan een stang trek je jezelf op tot je kin boven de stang komt. Traint je lats, de brede rugspier die je rug een V-vorm geeft.",
+      "Volledig uithangen onderaan, trek je ellebogen naar je heupen, geen zwaai.",
+      [A("Assisted Pull-up","Pull-up met een tegengewicht als ondersteuning, voor als je op lichaamsgewicht te weinig herhalingen haalt.","Volledig uithangen onderaan, kin boven de stang.","8-10")]),
+    E("w2e2","Lat Pulldown","Back — Latissimus dorsi","pull","8-10",100,
+      "Zelfde trekbeweging als de pull-up maar zittend aan de kabel, makkelijk te doseren in gewicht.",
+      "Trek met je ellebogen naar beneden, niet met je handen.",
+      [A("Neutral-Grip Pulldown","Pulldown met parallelle handgrepen, vaak prettiger voor je schouders en met meer bicepshulp.","Borst omhoog, ellebogen naar je heupen.")]),
+    E("w2e3","Seated Cable Row","Back — Rhomboids & Trapezius","pull","10-12",100,
+      "Zittend trek je een handvat horizontaal naar je buik. Traint de spieren tussen je schouderbladen.",
+      "Schouderbladen samentrekken op het eind, romp stil houden.",
+      [A("Chest-Supported Row","Zelfde trekbeweging met je borst ondersteund, zodat je geen momentum uit je onderrug gebruikt.","Ellebogen naar achteren, schouderbladen samenknijpen.")]),
+    E("w2e4","Single-Arm Dumbbell Row","Back — Lats & Rhomboids","pull","10-12 p/arm",100,
+      "Met knie en hand op een bank steunend trek je een dumbbell met de andere arm omhoog naar je heup. Handig om links-rechts verschillen weg te werken.",
+      "Elleboog langs je lichaam omhoog trekken, romp blijft vlak.",
+      [A("Single-Arm Cable Row","Zelfde beweging aan de kabel, met constante spanning.","Romp stil, trek je elleboog langs je zij naar achteren.","10-12 p/arm")]),
+    E("w2e5","Machine High Row","Back — bovenrug & mid-traps","pull","10-12",100,
+      "In een plate-loaded of Hammer-achtige machine trek je twee handvatten naar je lichaam vanaf een hogere positie. Traint de bovenrug zonder dat je zelf hoeft te balanceren.",
+      "Borst tegen het kussen, ellebogen naar achteren, even knijpen aan het eind.",
+      [A("Wide-Grip Cable Row","Zittend roeien met een brede stang, meer nadruk op de bovenrug.","Ellebogen hoog en wijd, stang naar je bovenbuik trekken.")]),
+    E("w2e6","Straight-Arm Pulldown","Back — Lats, finisher","pull","12-15",75,
+      "Met gestrekte armen duw je een kabelstang van boven naar beneden. Isoleert je lats zonder hulp van je armen.",
+      "Armen blijven vrijwel gestrekt, beweging komt uit je schouders.",
+      [A("Cable Pullover","Vergelijkbare rekbeweging met de kabel over je hoofd, iets langere rek op de lat.","Ellebogen licht gebogen, boog van boven je hoofd naar je heupen.")]),
+    E("w2e7","Reverse Pec Deck Fly","Shoulders — achterste deltaspier","fly","12-15",75,
+      "Zittend tegen het kussen duw je de armsteunen naar achteren. Traint de achterkant van je schouder, belangrijk voor houding en brede schouders.",
+      "Lichte buiging in de ellebogen, armen naar achteren openen.",
+      [A("Face Pulls","Bij een kabelmachine op ooghoogte trek je een touw naar je gezicht.","Ellebogen hoog houden, eindig met je handen naast je oren.","15")]),
+    E("w2e8","Cable Crunch","Abs — Rectus abdominis","curl","10-15",75,
+      "Knielend onder een kabelmachine met een touw bij je hoofd rol je je romp op richting je heupen. Je kunt het gewicht opbouwen, daarom de beste progressieve buikoefening.",
+      "Rond je rug en trek je ribben naar je bekken, heupen blijven stil, niet met je armen trekken.",
+      [A("Machine Crunch","Zelfde beweging in een buikmachine, als de kabelmachine bezet is.","Rustig oprollen, onderaan even knijpen.")]),
+    E("w2e9","Decline Weighted Sit-up","Abs — Rectus abdominis","curl","10-15",75,
+      "Sit-up op een schuine bank met een schijf op je borst. Door het gewicht kun je blijven opbouwen en tot falen gaan.",
+      "Rol rustig omhoog, niet rukken aan je nek, schijf blijft tegen je borst.",
+      [A("Decline Sit-up","Dezelfde sit-up zonder extra gewicht, voor als de schijf te zwaar wordt.","Armen gekruist op je borst, rustig tempo.")]),
+    E("w2e10","Cable Woodchop","Abs — Obliques","raise","12-15 p/kant",75,
+      "Aan een kabel hoog trek je het handvat schuin naar beneden over je lichaam heen, met een draai vanuit je romp. Traint je schuine buikspieren.",
+      "Draai vanuit je romp, niet met je armen, heupen blijven grotendeels stil.",
+      [A("Weighted Russian Twist","Zittend met een gewicht draai je van links naar rechts. Zelfde spiergroep zonder kabel.","Borst omhoog, draai vanuit je romp.","12-15 p/kant")]),
+    C("w2e11","Treadmill Run","Cooling down met rustig hardlopen op de loopband, 10 tot 12 minuten.","Praat-tempo, adem door je neus.", CARDIO_ALTS.run)
   ]},
 
-  /* ---------------- DAG 3: Legs & Arms + abs ---------------- */
-  { key: "d3", name: "Legs & Arms", focus: "Enige beendag: benen, 2 bicep-oefeningen + triceps (2e keer) + abs. Elke set tot falen.", exercises: [
-    { id:"d3e1", name:"Hack Squat", muscle:"Legs — Quadriceps & Glutes", pattern:"squat", sets:3, repsLabel:"6-8", fail:true, rest:100,
-      explain:"Zelfde bewegingspatroon als een squat, maar in een machine met een vaste, schuine baan. Geen vrij rek nodig en minder balans vereist, handig als de squat rack bezet is.",
-      cue:"Rug plat tegen de rugleuning, door de knieën zakken tot een hoek van ongeveer 90 graden.",
-      alternates:[{name:"Barbell Back Squat", explain:"De vrije-gewicht versie met een stang op je bovenrug. Traint dezelfde spieren maar vraagt een squat rack en meer balans.", cue:"Knieën in lijn met je tenen, borst omhoog, neutrale rug."}] },
-    { id:"d3e2", name:"Leg Press", muscle:"Legs — Quadriceps & Glutes", pattern:"squat", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Zittend in een schuine machine duw je een platform met je voeten weg. Ondersteunt je rug, dus je kunt vaak zwaarder trainen.",
-      cue:"Knieën niet volledig doorstrekken bovenaan.",
-      alternates:[{name:"Goblet Squat", explain:"Een squat met een dumbbell of kettlebell tegen je borst, goed als alternatief zonder machine.", cue:"Gewicht dicht bij je borst houden, rechtop blijven zitten in de squat."}] },
-    { id:"d3e9", name:"Leg Extension", muscle:"Legs — Quadriceps", pattern:"extension", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Zittend in de machine strek je je onderbenen omhoog tegen weerstand in. Isoleert je quadriceps zonder dat je rug of balans meespeelt, ideaal om ze na de leg press helemaal leeg te maken.",
-      cue:"Bovenaan een seconde knijpen, gecontroleerd laten zakken, heupen blijven op de zitting.",
-      alternates:[{name:"Single-Leg Extension", repsLabel:"12-15 p/been", explain:"Zelfde beweging met één been tegelijk, om links-rechts verschillen weg te werken.", cue:"Zelfde uitvoering, rustig tempo."}] },
-    { id:"d3e3", name:"Lying Leg Curl", muscle:"Legs — Hamstrings", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Liggend buig je je onderbenen omhoog richting je billen tegen weerstand in. Isoleert je hamstrings.",
-      cue:"Heupen op de bank houden, niet omhoog duwen.",
-      alternates:[{name:"Seated Leg Curl", explain:"Zelfde spier maar dan zittend, vaak een net iets andere hoek van weerstand.", cue:"Rug tegen de rugleuning, onderbenen naar beneden trekken."}] },
-    { id:"d3e4", name:"Hip Abductor Machine", muscle:"Legs — Heupabductoren (glute medius)", pattern:"fly", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Zittend in een machine duw je je knieën tegen weerstand naar buiten. Traint de heupabductoren, waaronder de glute medius, die zorgen voor stabiliteit in je heup en knie.",
-      cue:"Rug tegen de rugleuning, beweeg gecontroleerd naar buiten en laat langzaam terugzakken.",
-      alternates:[{name:"Cable Hip Abduction", repsLabel:"12-15 p/been", explain:"Staand met een enkelband aan de kabelmachine beweeg je één been zijwaarts weg van je lichaam. Traint dezelfde heupabductoren maar dan staand en unilateraal.", cue:"Romp stil houden, beweeg alleen vanuit je heup, niet met je bovenlichaam."}] },
-    { id:"d3e5", name:"Standing Calf Raise", muscle:"Legs — Kuiten", pattern:"raise", sets:3, repsLabel:"15-20", fail:true, rest:100,
-      explain:"Staand kom je zo hoog mogelijk op je tenen tegen weerstand in.",
-      cue:"Volledig laten zakken voor een rek, volledig omhoog op je tenen.",
-      alternates:[{name:"Seated Calf Raise", explain:"Zelfde spier maar dan zittend met het gewicht op je knieën, iets andere hoek.", cue:"Voeten op het platform, hakken zo diep mogelijk laten zakken."}] },
-    { id:"d3e6", name:"Dumbbell Hammer Curl", muscle:"Biceps & onderarm", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Zelfde als een curl, maar je houdt de dumbbell verticaal vast (duim naar boven), wat ook je onderarm aanspreekt.",
-      cue:"Ellebogen dicht bij je lichaam, pols blijft strak.",
-      alternates:[{name:"Cable Hammer Curl", explain:"Zelfde grip maar met een touw aan de kabelmachine, constante spanning door de hele beweging.", cue:"Zelfde uitvoering, ellebogen niet naar voren laten komen."}] },
-    { id:"d3e7", name:"Concentration Curl", muscle:"Biceps brachii — piek contractie", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Zittend, met je elleboog tegen de binnenkant van je bovenbeen, curl je een dumbbell omhoog. Isoleert je biceps sterk doordat je geen momentum uit je schouder of rug kunt gebruiken.",
-      cue:"Elleboog blijft tegen je been gedrukt, alleen je onderarm beweegt.",
-      alternates:[{name:"Preacher Curl", explain:"Met je arm op een schuine steun curl je een stang of dumbbell omhoog. Zelfde isolatie-effect, maar dan tweehandig of met een vaste steun.", cue:"Bovenarm blijft op de steun liggen, volledig strekken onderaan."}] },
-    { id:"d3e8", name:"Overhead Cable Tricep Extension", muscle:"Triceps — lange kop, 2e keer", pattern:"extension", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Met je rug naar de kabelmachine strek je een touw-handvat van achter je hoofd naar boven. Richt zich op de lange kop van je triceps, die bij de rope pushdown van dag 1 minder aan bod komt.",
-      cue:"Ellebogen wijzen naar voren en blijven naast je hoofd.",
-      alternates:[{name:"Dumbbell Overhead Extension", explain:"Zelfde beweging met één of twee dumbbells in plaats van kabel.", cue:"Ellebogen dicht bij je hoofd, gewicht achter je nek laten zakken."}] },
-    { id:"d3e10", name:"Ab Wheel Rollout", muscle:"Abs — core, anti-extensie", pattern:"extension", sets:3, repsLabel:"8-12", fail:true, rest:100,
-      explain:"Vanuit je knieën rol je een ab wheel naar voren zo ver als je onder controle houdt en trek je jezelf weer terug. Een van de zwaarste en meest effectieve buikoefeningen, omdat je hele core onder spanning staat.",
-      cue:"Rug rond houden, bekken ingekanteld, niet in een holle rug zakken.",
-      alternates:[{name:"Stability Ball Rollout", explain:"Zelfde idee met je onderarmen op een grote bal, iets milder en makkelijker te doseren.", cue:"Rol rustig naar voren, romp als een plank."}] },
-    { id:"d3e11", name:"Cable Woodchop", muscle:"Abs — Obliques", pattern:"raise", sets:3, repsLabel:"12-15 p/kant", fail:true, rest:100,
-      explain:"Aan een kabel hoog trek je het handvat schuin naar beneden over je lichaam heen, met een draai vanuit je romp. Traint je schuine buikspieren, die de eerdere buikoefeningen niet raken.",
-      cue:"Draai vanuit je romp, niet met je armen, heupen blijven grotendeels stil.",
-      alternates:[{name:"Weighted Russian Twist", repsLabel:"12-15 p/kant", explain:"Zittend met een gewicht draai je van links naar rechts. Zelfde spiergroep zonder kabel.", cue:"Borst omhoog, draai vanuit je romp, voeten licht van de grond of aan de grond."}] }
+  /* ---------------- DAG 3: Legs & Abs ---------------- */
+  { key: "w3", name: "Legs & Abs", focus: "Enige beendag: alleen machines, plus buik. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+    E("w3e1","Hack Squat","Legs — Quadriceps & Glutes","squat","6-8",100,
+      "Squat-patroon in een machine met een vaste, schuine baan. Geen vrij rek nodig en minder balans vereist.",
+      "Rug plat tegen de rugleuning, door de knieën zakken tot een hoek van ongeveer 90 graden.",
+      [A("Smith Machine Squat","Squat in de geleide smith machine, voeten iets voor je lichaam.","Rug recht, tot 90 graden in de knie zakken.")]),
+    E("w3e2","Leg Press","Legs — Quadriceps & Glutes","squat","10-12",100,
+      "Zittend in een schuine machine duw je een platform met je voeten weg. Ondersteunt je rug, dus je kunt vaak zwaarder trainen.",
+      "Knieën niet volledig doorstrekken bovenaan.",
+      [A("Single-Leg Leg Press","Zelfde beweging met één been tegelijk om verschillen weg te werken.","Heup blijft tegen de zitting, rustig tempo.","10-12 p/been")]),
+    E("w3e3","Leg Extension","Legs — Quadriceps","extension","12-15",75,
+      "Zittend in de machine strek je je onderbenen omhoog tegen weerstand. Isoleert je quadriceps, ideaal om ze na de leg press helemaal leeg te maken.",
+      "Bovenaan een seconde knijpen, gecontroleerd laten zakken, heupen blijven op de zitting.",
+      [A("Single-Leg Extension","Zelfde beweging met één been tegelijk.","Zelfde uitvoering, rustig tempo.","12-15 p/been")]),
+    E("w3e4","Lying Leg Curl","Legs — Hamstrings","curl","10-12",75,
+      "Liggend buig je je onderbenen omhoog richting je billen tegen weerstand. Isoleert je hamstrings.",
+      "Heupen op de bank houden, niet omhoog duwen.",
+      [A("Single-Leg Lying Curl","Zelfde beweging met één been tegelijk.","Heupen vast, rustig laten zakken.","10-12 p/been")]),
+    E("w3e5","Seated Leg Curl","Legs — Hamstrings","curl","10-12",75,
+      "Zelfde spier zittend, waardoor je hamstrings in een uitgerekte positie starten en de hoek van weerstand anders is.",
+      "Rug tegen de rugleuning, onderbenen naar beneden trekken.",
+      [A("Single-Leg Seated Curl","Zelfde beweging met één been tegelijk.","Rustig tempo, volledig strekken.","10-12 p/been")]),
+    E("w3e6","Hip Abductor Machine","Legs — Heupabductoren (glute medius)","fly","12-15",75,
+      "Zittend in een machine duw je je knieën tegen weerstand naar buiten. Traint de glute medius, die zorgt voor stabiliteit in je heup en knie.",
+      "Rug tegen de rugleuning, beweeg gecontroleerd naar buiten en laat langzaam terugzakken.",
+      [A("Cable Hip Abduction","Staand met een enkelband aan de kabelmachine beweeg je één been zijwaarts.","Romp stil houden, beweeg alleen vanuit je heup.","12-15 p/been")]),
+    E("w3e7","Standing Calf Raise","Legs — Kuiten (gastrocnemius)","raise","15-20",75,
+      "Staand kom je zo hoog mogelijk op je tenen tegen weerstand in.",
+      "Volledig laten zakken voor een rek, volledig omhoog op je tenen.",
+      [A("Leg Press Calf Raise","Kuitheffen op de leg press, handig als de standing machine bezet is.","Alleen je enkels bewegen, volledige rek onderaan.")]),
+    E("w3e8","Seated Calf Raise","Legs — Kuiten (soleus)","raise","15-20",75,
+      "Zittend met het gewicht op je knieën. Door de gebogen knie werkt vooral de soleus, een andere kuitspier dan bij het staande kuitheffen.",
+      "Hakken zo diep mogelijk laten zakken, bovenaan even vasthouden.",
+      [A("Single-Leg Calf Raise","Kuitheffen op één been op een verhoging.","Volledige rek onderaan, rustig tempo.","15-20 p/been")]),
+    E("w3e9","Reverse Crunch","Abs — onderbuik","curl","10-15",75,
+      "Liggend breng je je knieën richting je borst en til je je bekken licht van de grond. Traint het onderste deel van je buik zonder dat je hoeft te hangen.",
+      "Rol je bekken op, geen zwaai met je benen, onderaan gecontroleerd terug.",
+      [A("Lying Leg Raise","Liggend til je gestrekte benen op en laat ze zakken.","Onderrug blijft tegen de grond.")]),
+    E("w3e10","Weighted Russian Twist","Abs — Obliques","raise","12-15 p/kant",75,
+      "Zittend met een gewicht draai je van links naar rechts. Traint je schuine buikspieren.",
+      "Borst omhoog, draai vanuit je romp, voeten licht van de grond of aan de grond.",
+      [A("Cable Woodchop","Schuine draai aan een hoge kabel.","Draai vanuit je romp, niet met je armen.","12-15 p/kant")]),
+    C("w3e11","Treadmill Incline Walk","Cooling down met wandelen op een flinke helling, 10 tot 12 minuten. Rustig voor je benen na de beendag.","Niet vasthouden aan de leuning, stevige pas.", CARDIO_ALTS.walk)
   ]},
 
-  /* ---------------- DAG 4: Chest, Back & Shoulders + 1 bicep + 1 tricep ---------------- */
-  { key: "d4", name: "Chest, Back & Shoulders", focus: "2e keer deze week: pull-ups + push-ups + 1 bicep en 1 tricep. Elke set tot falen.", exercises: [
-    { id:"d4e1", name:"Incline Machine Chest Press", muscle:"Chest — bovenste borst, 2e keer", pattern:"press", sets:3, repsLabel:"8-10", fail:true, rest:100,
-      explain:"Zelfde patroon als de incline smith press van dag 2, maar in een gefixeerde machine.",
-      cue:"Rug en hoofd tegen de rugleuning, handvatten naar voren drukken.",
-      alternates:[{name:"Incline Dumbbell Press", explain:"Zelfde hoek met vrije dumbbells, iets meer stabilisatiewerk.", cue:"Lichte boog, bovenaan niet laten klappen."}] },
-    { id:"d4e2", name:"Pec Deck Fly", muscle:"Chest — Pectoralis major, 2e keer", pattern:"fly", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Zittend breng je twee armsteunen voor je lichaam samen in een boogbeweging.",
-      cue:"Lichte buiging in de ellebogen, beweging blijft in je borst.",
-      alternates:[{name:"Cable Fly", explain:"Zelfde beweging maar met vrije kabels in plaats van een vaste machine.", cue:"Handvatten in een boog voor je lichaam samenbrengen."}] },
-    { id:"d4e3p", name:"Pull-up", muscle:"Back — Lats, 2e keer", pattern:"pull", sets:3, repsLabel:"6-10", fail:true, rest:100,
-      explain:"Gewone pull-up zonder ondersteuning, tweede pull-up moment van de week na dag 1. Ga door tot je geen nette herhaling meer haalt.",
-      cue:"Volledig uithangen onderaan, kin boven de stang.",
-      alternates:[{name:"Assisted Pull-up", repsLabel:"8-10", explain:"Pull-up met een tegengewicht als ondersteuning, voor als je op lichaamsgewicht te weinig herhalingen haalt.", cue:"Volledig uithangen onderaan, kin boven de stang."},{name:"Lat Pulldown", repsLabel:"8-10", explain:"Zelfde spiergroep maar zittend met een kabel, makkelijker te doseren in gewicht.", cue:"Trek met je ellebogen naar beneden."}] },
-    { id:"d4e4", name:"Chest-Supported Row", muscle:"Back — Rhomboids & Trapezius, 2e keer", pattern:"pull", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Liggend met je borst tegen een schuine steun trek je een stang of handvatten naar je lichaam, zonder momentum uit je onderrug.",
-      cue:"Ellebogen naar achteren, schouderbladen samenknijpen.",
-      alternates:[{name:"Seated Cable Row", explain:"Zelfde spieren maar zittend zonder borstondersteuning.", cue:"Romp stil houden, handvat naar je buik trekken."}] },
-    { id:"d4e5", name:"Face Pulls", muscle:"Shoulders — achterste deltaspier", pattern:"pull", sets:3, repsLabel:"15", fail:true, rest:100,
-      explain:"Bij een kabelmachine op ooghoogte trek je een touw naar je gezicht, handen bewegen uit elkaar. Traint de achterkant van je schouder.",
-      cue:"Ellebogen hoog houden, eindig met je handen naast je oren.",
-      alternates:[{name:"Reverse Pec Deck Fly", explain:"Zelfde spier maar in een machine, je duwt de armsteunen naar achteren in plaats van te trekken.", cue:"Lichte buiging in de ellebogen, armen naar achteren openen."}] },
-    { id:"d4e6", name:"Dumbbell Lateral Raise", muscle:"Shoulders — zijkant delta, 2e keer", pattern:"fly", sets:3, repsLabel:"12-15", fail:true, rest:100,
-      explain:"Zelfde beweging als de cable lateral raise van dag 2, maar met dumbbells, wat de weerstand anders verdeelt.",
-      cue:"Lichte buiging in de ellebogen, til tot schouderhoogte.",
-      alternates:[{name:"Cable Lateral Raise", explain:"Zelfde spier met een kabel, constante spanning door de hele beweging.", cue:"Til met je schouder, niet met je pols."}] },
-    { id:"d4e7", name:"Push-up", muscle:"Chest — finisher, 2e keer", pattern:"press", sets:3, repsLabel:"max reps", fail:true, rest:100,
-      explain:"Gewone push-up op lichaamsgewicht, tweede push-up moment van de week na dag 2. Ga door tot je geen nette herhaling meer haalt.",
-      cue:"Lichaam in één lijn van hoofd tot hak, borst tot vlak boven de grond.",
-      alternates:[{name:"Incline Push-up", repsLabel:"max reps", explain:"Handen op een bank of stang, waardoor de oefening lichter wordt. Handig als je borst en schouders al leeg zijn.", cue:"Lichaam in één lijn, borst naar de bank brengen."}] },
-    { id:"d4e8", name:"Preacher Curl", muscle:"Biceps brachii — korte kop", pattern:"curl", sets:3, repsLabel:"10-12", fail:true, rest:100,
-      explain:"Met je bovenarmen op een schuine steun curl je een EZ-stang of dumbbells omhoog. De steun voorkomt zwaaien, dus je biceps doet al het werk.",
-      cue:"Bovenarmen blijven op de steun, onderaan bijna volledig strekken.",
-      alternates:[{name:"Dumbbell Curl", explain:"Zelfde beweging staand of zittend met dumbbells.", cue:"Ellebogen vast naast je lichaam, geen zwaai."}] },
-    { id:"d4e9", name:"Single-Arm Cable Pushdown", muscle:"Triceps brachii", pattern:"extension", sets:3, repsLabel:"10-12 p/arm", fail:true, rest:100,
-      explain:"Met één arm tegelijk duw je een enkel kabelhandvat vanaf borsthoogte naar beneden. Zo kun je links en rechts apart tot falen gaan en verschillen wegwerken.",
-      cue:"Elleboog blijft tegen je zij, alleen je onderarm beweegt.",
-      alternates:[{name:"Tricep Dip Machine", repsLabel:"10-12", explain:"Zittend in een machine duw je een handvat naar beneden met beide armen, stabiel en zwaar te doseren.", cue:"Ellebogen naast je lichaam, volledig strekken onderaan."}] }
+  /* ---------------- DAG 4: Chest, Back & Delts ---------------- */
+  { key: "w4", name: "Chest, Back & Delts", focus: "Borst + rug 2e keer, lichte delts, 1 biceps en 1 triceps. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+    E("w4e1","Incline Machine Chest Press","Chest — bovenste borst, 2e keer","press","8-10",100,
+      "Schuine drukbeweging in een gefixeerde machine, zelfde patroon als de incline smith press van dag 1.",
+      "Rug en hoofd tegen de rugleuning, handvatten naar voren drukken.",
+      [A("Incline Dumbbell Press","Zelfde hoek met vrije dumbbells, iets meer stabilisatiewerk.","Lichte boog, bovenaan niet laten klappen.")]),
+    E("w4e2","Pec Deck Fly","Chest — Pectoralis major, 2e keer","fly","12-15",75,
+      "Zittend breng je twee armsteunen voor je lichaam samen in een boogbeweging.",
+      "Lichte buiging in de ellebogen, beweging blijft in je borst.",
+      [A("Cable Fly","Zelfde beweging met vrije kabels in plaats van een vaste machine.","Handvatten in een boog voor je lichaam samenbrengen.")]),
+    E("w4e3","Push-up","Chest — finisher, 2e keer","press","max reps",75,
+      "Gewone push-up op lichaamsgewicht, tweede push-up moment van de week. Ga door tot je geen nette herhaling meer haalt.",
+      "Lichaam in één lijn van hoofd tot hak, borst tot vlak boven de grond.",
+      [A("Incline Push-up","Handen op een bank of stang, waardoor de oefening lichter wordt.","Lichaam in één lijn, borst naar de bank brengen.","max reps")]),
+    E("w4e4","Pull-up","Back — Lats, 2e keer","pull","6-10",100,
+      "Gewone pull-up zonder ondersteuning, tweede pull-up moment van de week. Ga door tot je geen nette herhaling meer haalt.",
+      "Volledig uithangen onderaan, kin boven de stang.",
+      [A("Assisted Pull-up","Pull-up met een tegengewicht als ondersteuning.","Volledig uithangen onderaan, kin boven de stang.","8-10"),A("Lat Pulldown","Zelfde spiergroep zittend met een kabel.","Trek met je ellebogen naar beneden.","8-10")]),
+    E("w4e5","Chest-Supported Row","Back — Rhomboids & Trapezius, 2e keer","pull","10-12",100,
+      "Liggend met je borst tegen een schuine steun trek je een stang of handvatten naar je lichaam, zonder momentum uit je onderrug.",
+      "Ellebogen naar achteren, schouderbladen samenknijpen.",
+      [A("Seated Cable Row","Zelfde spieren zittend zonder borstondersteuning.","Romp stil houden, handvat naar je buik trekken.")]),
+    E("w4e6","Cable Pullover","Back — Lats, 2e keer","pull","12-15",75,
+      "Staand met de kabel hoog trek je een stang of touw met bijna gestrekte armen in een boog naar je heupen. Lange rek op je lats.",
+      "Ellebogen licht gebogen, boog van boven je hoofd naar je heupen.",
+      [A("Straight-Arm Pulldown","Zelfde beweging met een rechte stang vanaf borsthoogte.","Armen vrijwel gestrekt, beweging uit je schouders.")]),
+    E("w4e7","Dumbbell Lateral Raise","Shoulders — zijkant deltaspier","fly","12-15",75,
+      "Je tilt twee dumbbells zijwaarts tot schouderhoogte. Isoleert de zijkant van je schouder voor brede schouders.",
+      "Lichte buiging in de ellebogen, til tot schouderhoogte.",
+      [A("Cable Lateral Raise","Zelfde spier met een kabel, constante spanning door de hele beweging.","Til met je schouder, niet met je pols.")]),
+    E("w4e8","Face Pulls","Shoulders — achterste deltaspier","pull","15",75,
+      "Bij een kabelmachine op ooghoogte trek je een touw naar je gezicht, handen bewegen uit elkaar. Traint de achterkant van je schouder.",
+      "Ellebogen hoog houden, eindig met je handen naast je oren.",
+      [A("Reverse Pec Deck Fly","Zelfde spier in een machine, je duwt de armsteunen naar achteren.","Lichte buiging in de ellebogen, armen naar achteren openen.","12-15")]),
+    E("w4e9","Cable Curl","Biceps brachii","curl","10-12",75,
+      "Aan een lage kabel met een rechte stang of EZ-stang curl je het gewicht omhoog naar je schouders. Constante spanning, ook bovenin.",
+      "Ellebogen dicht tegen je lichaam, geen zwaai met je romp.",
+      [A("Dumbbell Curl","Zelfde beweging met dumbbells, eventueel om en om.","Ellebogen vast naast je lichaam, rustig laten zakken.")]),
+    E("w4e10","Single-Arm Cable Pushdown","Triceps brachii","extension","10-12 p/arm",75,
+      "Met één arm tegelijk duw je een enkel kabelhandvat vanaf borsthoogte naar beneden. Zo kun je links en rechts apart tot falen gaan.",
+      "Elleboog blijft tegen je zij, alleen je onderarm beweegt.",
+      [A("Tricep Dip Machine","Zittend in een machine duw je een handvat naar beneden met beide armen.","Ellebogen naast je lichaam, volledig strekken onderaan.","10-12")]),
+    C("w4e11","Stairmaster","Cooling down op de stairmaster. Rustig tempo waarbij je kunt blijven doorgaan, 10 tot 12 minuten.","Rechtop blijven, niet leunen op de leuning.", CARDIO_ALTS.stairs)
+  ]},
+
+  /* ---------------- DAG 5: Shoulders, Arms & Abs ---------------- */
+  { key: "w5", name: "Shoulders, Arms & Abs", focus: "Schouders (zwaar) + armen 2e keer + buik 3e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+    E("w5e1","Seated Dumbbell Shoulder Press","Shoulders — voorste deltaspier","press","8-10",100,
+      "Zittend druk je twee dumbbells vanaf schouderhoogte recht omhoog. De basisoefening voor schouderkracht.",
+      "Rugleuning gebruiken voor steun, dumbbells niet volledig laten botsen boven je hoofd.",
+      [A("Barbell Overhead Press","Staand of zittend met een stang boven je hoofd drukken.","Billen en buik aanspannen, stang langs je gezicht omhoog.")]),
+    E("w5e2","Machine Shoulder Press","Shoulders — voorste & zij-deltaspier","press","8-10",100,
+      "Zelfde drukbeweging in een gefixeerde machine, minder stabilisatiewerk nodig. Goed om na de dumbbells nog door te gaan tot falen.",
+      "Rug plat tegen de rugleuning, handvatten recht omhoog drukken.",
+      [A("Smith Machine Shoulder Press","Zittend in de smith machine omhoog drukken.","Stang voor je gezicht langs, niet achter je nek.")]),
+    E("w5e3","Cable Lateral Raise","Shoulders — zijkant deltaspier","fly","12-15",75,
+      "Je trekt een kabelhandvat van je zij naar schouderhoogte, zijwaarts van je lichaam af. Constante spanning op de zijkant van je schouder.",
+      "Til met je schouder, niet met je pols.",
+      [A("Dumbbell Lateral Raise","Zelfde beweging met dumbbells.","Lichte buiging in de ellebogen, til tot schouderhoogte.")]),
+    E("w5e4","Dumbbell Shrug","Traps — bovenste trapezius","raise","12-15",75,
+      "Met een dumbbell in elke hand trek je je schouders recht omhoog richting je oren. Traint de bovenkant van je nek- en schouderspier.",
+      "Schouders recht omhoog, niet rollen, bovenaan een seconde vasthouden.",
+      [A("Smith Machine Shrug","Zelfde beweging met een stang in de smith machine.","Armen gestrekt, alleen je schouders bewegen.")]),
+    E("w5e5","Dumbbell Hammer Curl","Biceps & onderarm","curl","10-12",75,
+      "Je houdt de dumbbell verticaal vast (duim naar boven), wat ook je onderarm en de brachialis aanspreekt.",
+      "Ellebogen dicht bij je lichaam, pols blijft strak.",
+      [A("Cable Hammer Curl","Zelfde grip met een touw aan de kabelmachine, constante spanning.","Ellebogen niet naar voren laten komen.")]),
+    E("w5e6","Concentration Curl","Biceps brachii — piek contractie","curl","10-12",75,
+      "Zittend, met je elleboog tegen de binnenkant van je bovenbeen, curl je een dumbbell omhoog. Je kunt geen momentum gebruiken.",
+      "Elleboog blijft tegen je been gedrukt, alleen je onderarm beweegt.",
+      [A("Preacher Curl","Met je arm op een schuine steun curl je een stang of dumbbell omhoog.","Bovenarm blijft op de steun, volledig strekken onderaan.")]),
+    E("w5e7","Tricep Dip Machine","Triceps brachii","extension","10-12",75,
+      "Zittend in een machine duw je een handvat naar beneden met beide armen. Stabiel en zwaar te doseren.",
+      "Ellebogen naast je lichaam, volledig strekken onderaan.",
+      [A("Bench Dip","Dips met je handen achter je op een bank.","Ellebogen naar achteren, niet te diep zakken.","10-15")]),
+    E("w5e8","Dumbbell Overhead Extension","Triceps — lange kop","extension","10-12",75,
+      "Met één of twee dumbbells boven je hoofd laat je het gewicht achter je nek zakken en strek je weer. Lange rek op je triceps.",
+      "Ellebogen dicht bij je hoofd, gewicht achter je nek laten zakken.",
+      [A("Overhead Cable Tricep Extension","Zelfde beweging aan de kabel.","Ellebogen wijzen naar voren en blijven naast je hoofd.")]),
+    E("w5e9","Weighted Plank","Abs — core, statisch","extension","tot falen (sec)",75,
+      "Plank op je onderarmen met een schijf op je rug. Je houdt vol tot je houding niet meer netjes blijft. Noteer eventueel je tijd bij het gewichtveld.",
+      "Bekken ingekanteld, lichaam als een plank, niet in een holle rug zakken.",
+      [A("Plank","Zelfde plank zonder extra gewicht.","Billen aanspannen, adem rustig door.","tot falen (sec)")]),
+    E("w5e10","Dumbbell Side Bend","Abs — Obliques","raise","12-15 p/kant",75,
+      "Staand met een dumbbell in één hand buig je zijwaarts naar beneden en kom je weer omhoog. Traint je schuine buikspieren.",
+      "Alleen zijwaarts bewegen, niet naar voren of achteren leunen.",
+      [A("Cable Side Bend","Zelfde beweging aan een lage kabel, constante spanning.","Heupen stil, beweging uit je zij.","12-15 p/kant")]),
+    C("w5e11","Treadmill Run","Cooling down met rustig hardlopen op de loopband, 10 tot 12 minuten.","Praat-tempo, adem door je neus.", CARDIO_ALTS.run)
   ]}
 ];
 
-/* ============ Motiverende quotes (meldingen) ============ */
-const QUOTES = [
-  "Je wekker ging vanochtend en jij stond op. Meer is het eigenlijk niet. Elke grote verandering bestaat uit honderden ochtenden waarop iemand opstond terwijl het bed warmer was dan de sportschool. Vandaag tel jij er weer eentje bij.",
-  "Over een jaar wil je dat je vandaag begonnen was. Niet morgen, niet maandag, vandaag. De versie van jou die over twaalf maanden in de spiegel kijkt, schrijft nu al mee aan dit hoofdstuk. Maak er een om trots op te zijn.",
-  "Winter arc is niet leuk. Het is donker als je vertrekt, koud als je aankomt en pas als je thuis bent voel je wat je hebt gedaan. Precies daarom doen de meeste mensen het niet, en daarom gaat het bij jou werken.",
-  "De drang om te snacken duurt maar een paar minuten. Drink een glas water, loop een rondje, doe iets anders. Elke golf die je laat passeren is een stukje discipline dat je morgen weer kunt uitgeven.",
-  "Weet je nog hoe zwaar het begin was? Hoe lomp die eerste stang voelde? Kijk wat je nu doet. Dat ging niet vanzelf, dat ging door te blijven komen. Je bent al veel verder dan de versie van jou die twijfelde.",
-  "Opgeven voelt als rust, maar het is een lening met rente. Je betaalt het terug in de spiegel, in je energie en in dat zeurende gevoel dat je meer kon. Doe liever nog een set en leen niets.",
-  "Niemand heeft ooit spijt gehad van een training die ze deden. Wel van de trainingen die ze oversloegen. Pak je tas en ga. Het moeilijkste deel is de deur uitlopen, de rest doet je lichaam voor je.",
-  "Je hoeft niet perfect te eten. Je hoeft vandaag alleen een betere keuze te maken dan gisteren, en bij de volgende maaltijd opnieuw. Een slechte maaltijd breekt niets, maar elke goede keuze bouwt iets op. Kies nu.",
-  "Die laatste herhaling waarvan je denkt dat je hem niet haalt: daar gebeurt het. Spieren groeien niet in je comfortzone maar op de plek waar je wilt stoppen en dat niet doet. Nog een.",
-  "Afvallen gaat niet in een rechte lijn. Sommige weken zakt de weegschaal, andere weken lijkt er niets te gebeuren. Ondertussen werkt het onder de oppervlakte gewoon door. Vertrouw het proces en blijf loggen.",
-  "Motivatie is een gast die komt en gaat. Discipline is degene die altijd thuis is. Op de dagen dat je geen zin hebt, bewijs je wie je werkelijk bent, en dat zijn precies de dagen die het verschil maken.",
-  "Niemand ziet de ochtenden waarop je koud en moe in de gym staat. Ze zien alleen het resultaat, maanden later. Dat is de deal van de grind: het werk is onzichtbaar en de beloning is voor iedereen zichtbaar.",
-  "Je hoeft je niet goed te voelen om te beginnen. Begin gewoon met de eerste warming-up set. Na tien minuten vraagt je lichaam zich al af waarom je twijfelde. Zo werkt het bijna altijd.",
-  "Er komt een moment in elke training waarop het pijn doet en je hoofd zegt dat het genoeg is. Dat is het moment waarop de meeste mensen stoppen. Jij weet nu dat het precies daar begint.",
-  "Een pull-up meer dan vorige week. Vijf kilo meer op de stang. Een herhaling die er vorige maand nog niet in zat. Zo ziet vooruitgang eruit: klein, saai en onweerstaanbaar als je het maandenlang opstapelt.",
-  "Vergelijk je niet met de jongens in het tijdschrift. Vergelijk je met jezelf van drie maanden geleden. Die persoon zou je nu niet herkennen, en dat is het enige vergelijk dat telt.",
-  "Honger is geen noodgeval. Het is een signaal dat je lichaam vet aan het verbranden is. Je overleeft prima een avond zonder te snacken en morgenochtend ben je blij dat je het volhield.",
-  "Elke keer dat je zegt dat je het vanavond laat bij een lege koelkast, win je een klein gevecht. Win er genoeg en je wint de hele oorlog. Je wilt dit doel meer dan dat zakje chips.",
-  "Het is koud, het is donker, het regent. Perfect. Niemand anders staat nu op en daarom is dit het moment waarop jij jezelf van de rest onderscheidt. Winter arc wordt in de wintermaanden gewonnen.",
-  "Disciplines worden gebouwd door dingen te doen die je niet wilt doen, op momenten dat je ze niet wilt doen, tot het je gewoonte wordt. Vandaag is een van die momenten. Pak het.",
-  "Denk aan waarom je begon. Niet aan de spiegel van vandaag, maar aan het gevoel dat je wilde hebben: licht, sterk, trots. Elke training en elke goede maaltijd brengt je een stap dichter bij dat gevoel.",
-  "Je lichaam is een afspiegeling van duizend kleine keuzes. Het is nooit een kwestie van een grote beslissing, het is de gewoonte van dagelijks net iets beter kiezen. Maak vandaag weer zo'n keuze.",
-  "Spijt van een training heeft nog niemand gehad. Spijt van het overslaan, dat voel je de hele dag. Ga gewoon, ook al doe je maar de helft van wat je gepland had. De helft is oneindig veel meer dan niets.",
-  "Je bent niet te laat, je bent niet te oud, je hebt het niet verprutst. Je begint nu en dat is het enige startpunt dat bestaat. Over een half jaar bedank je jezelf voor vandaag.",
-  "Wie hard traint maar slecht eet, loopt op zijn plek. Het voedingsdagboek is geen straf maar een kompas. Log wat je eet, kijk eerlijk, en stuur bij. Dat is wat winnaars doen terwijl anderen gokken.",
-  "De zin om te stoppen komt altijd precies als je bijna bij de doorbraak bent. Dat is geen toeval, dat is hoe weerstand werkt. Ga nog een stap verder dan je lichaam wil en je merkt dat je meer kunt.",
-  "Je hebt al zoveel dagen volgehouden. Dat is geen klein ding. Elke vinkje, elke gelogde set, elke maaltijd waar je nee zei tegen extra. Dat is allemaal opgebouwd krediet. Verspil het niet nu.",
-  "Het zware gewicht dat je nu optilt, was ooit onmogelijk. Wat je nu onmogelijk vindt, wordt later je warming-up. Dat is geen motivatiepraatje, dat is gewoon wat er gebeurt als je blijft komen.",
-  "Als je het makkelijk wilt, kies je niet voor dit. Je koos hier bewust voor, om iemand te worden die niet bij het eerste obstakel afhaakt. Dit is dat obstakel. Ga er dwars doorheen.",
-  "Een koekje is een paar minuten genot. Je doel is een leven lang genot. Het lijkt een eerlijke ruil, maar dat is het niet. Laat het liggen en voel hoe goed het is om jezelf te vertrouwen.",
-  "Je kunt niet harder trainen dan je lichaam toelaat, maar je kunt wel elke dag net iets verder gaan dan gisteren. Dat is progressive overload, en het werkt voor spieren en voor karakter.",
-  "Rust is geen zwakte. Slaap, eiwitten en een rustdag zijn onderdeel van de training. De spier groeit niet in de gym maar tijdens het herstel. Neem je rust net zo serieus als je zwaarste set.",
-  "Je hoeft vandaag niet je beste training ooit te doen. Een gemiddelde training is nog steeds een training die de meeste mensen niet doen. Houd het ritme vast, de pieken komen vanzelf.",
-  "Elke keer dat je een training afrondt waar je geen zin in had, bouw je vertrouwen in jezelf op. Dat vertrouwen neem je mee naar je werk, je relaties en je doelen. De gym traint meer dan alleen spieren.",
-  "Vandaag is dag zoveel van je weg. Misschien voel je nog niets, misschien twijfel je. Maar de mensen die ver komen, hebben allemaal weken gehad waarin het niet leek te werken. Blijf stapelen.",
-  "Als je morgen wakker wordt en je spieren doen pijn, dan weet je dat het gewerkt heeft. Die pijn is geen probleem maar bewijs. Het is wat er overblijft van een training waar je alles gaf.",
-  "Je zegt dat je geen tijd hebt. Maar je hebt tijd voor je telefoon, voor series, voor eindeloos scrollen. Een uur training is een keuze, geen luxe. Maak die keuze nu en je voelt het de hele dag.",
-  "Spiegels liegen niet, maar ze zijn ook traag. Je lichaam verandert elke dag, ook als je het niet ziet. Vertrouw op de cijfers in je logboek: het gewicht op de stang liegt nooit.",
-  "De avond is het moeilijkst. Je bent moe, de dag is voorbij, de bank lokt, de kast ook. Maar na acht uur niet meer eten is precies de gewoonte die het verschil maakt. Sluit de keuken en wees trots.",
-  "Je bent niet je slechtste dag. Je bent niet die ene mislukte maaltijd. Je bent de optelsom van wat je blijft doen. Een misstap herstel je met de volgende maaltijd, niet met schuldgevoel.",
-  "Sommige dagen is de beste training die je kunt doen simpelweg komen opdagen. De gewichten zijn lichter, de energie lager, maar je was er. Aanwezigheid is de basis waarop alle progressie rust.",
-  "Het geheim van elke transformatie is saai: dezelfde dingen doen, week na week, ook als het niet spannend is. Wie dat volhoudt, wordt onherkenbaar. Wie op avontuur wil, haakt af. Blijf saai.",
-  "Winter arc betekent dat je nu bouwt terwijl anderen schuilen. Als het voorjaar komt, kijk je terug op de koude ochtenden en de late avonden, en je weet precies waarom je er zo goed uitziet.",
-  "Iedereen heeft dagen waarop hij wil opgeven. Het verschil zit niet in het hebben van die gedachte, maar in wat je ermee doet. Je mag het denken, je hoeft het alleen niet te doen.",
-  "Je lichaam kan veel meer dan je hoofd denkt. Het hoofd geeft op bij zeventig procent, het lichaam heeft nog dertig procent in reserve. Leer de stem negeren en ga door tot echt niets meer lukt.",
-  "Het doel is geen gewicht op de weegschaal, het is een gevoel: in een shirt lopen en je goed voelen, de trap op rennen zonder ademnood, jezelf weer vertrouwen. Dat gevoel wordt hier gebouwd, set voor set.",
-  "Er staat een versie van jou te wachten die sterker, leaner en zelfverzekerder is. Hij zit niet ver weg, hij zit precies achter de volgende maand discipline. Ga hem ophalen.",
-  "Iedere expert was ooit een beginner die niet opgaf. Iedere gespierde man begon met een stang waar hij zich voor schaamde. Het enige verschil tussen hem en de rest is dat hij bleef komen.",
-  "Als je vandaag een goede keuze maakt, is het morgen makkelijker. Discipline is geen spier die je opblaast, het is een snelweg die je aanlegt. Elke keer dat je hem gebruikt, wordt hij breder.",
-  "Een slechte dag in de gym is nog altijd beter dan een goede dag op de bank. Je bouwt geen perfectie, je bouwt een gewoonte. En een gewoonte wint het altijd van een bevlieging.",
-  "Je hebt jezelf beloofd dat je dit zou doen. Aan wie dacht je de belofte te breken? Niet aan een coach of een vriend, maar aan jezelf. Houd je woord, dan leer je jezelf weer vertrouwen.",
-  "De weegschaal is een momentopname, geen oordeel. Water, zout, slaap en stress bewegen het getal elke dag. Kijk naar de trend van weken, niet van een dag, en blijf het plan volgen.",
-  "Als niemand je zou zien, zou je dan nog steeds die laatste herhaling doen? Het antwoord op die vraag zegt alles over wie je wordt. Doe het voor de man die je over een jaar wilt zijn.",
-  "Stel je voor dat je over drie maanden terugkijkt op vandaag. Je ziet iemand die doorzette terwijl het zwaar was. Wees die persoon nu al, dan hoef je er over drie maanden niet meer naar te streven.",
-  "Er is geen hack voor hard werk. Geen supplement, geen schema, geen truc vervangt het gewoon doen. Gelukkig is dat ook de goede nieuws: iedereen kan het, het kost alleen volharding.",
-  "Je lichaam leert van herhaling. Elke training is een bericht aan je lichaam: dit is wie ik wil zijn. Stuur het bericht elke dag en op een dag antwoordt het door er precies zo uit te zien.",
-  "Cravings zijn als golven. Ze komen op, bereiken hun hoogtepunt en zakken weer weg, ook als je niets doet. Surf erop, bijt je erdoorheen, en ze verliezen elke keer een beetje van hun kracht.",
-  "Denk aan wat je hebt opgegeven om hier te komen: de late avonden, de snacks, de makkelijke ochtenden. Dat was geen verlies, dat was een investering. Laat het niet voor niets zijn geweest.",
-  "Een bord ongezonde troost lost niets op. Het voelt twee minuten goed en daarna slechter dan ervoor. Een training doet het omgekeerde: eerst zwaar, daarna een gevoel dat je niets kan breken.",
-  "Wie vandaag traint, krijgt morgen het cadeau. Dat cadeau is niet zichtbaar in de spiegel, maar voelbaar in je energie, je houding en je zelfvertrouwen. Geef jezelf dat cadeau opnieuw.",
-  "Je weet dat je het kunt. Je hebt het eerder gedaan, op dagen dat het moeilijker was dan nu. Gebruik die herinnering als brandstof en doe wat je al eerder bewees: doorgaan.",
-  "Sterk worden is geen straf, het is een geschenk aan je toekomstige zelf. Elke kilo die je nu optilt, maakt het leven later lichter. Dat is de mooiste rente die je ooit zult ontvangen.",
-  "De spiegel van vandaag is niet het eindresultaat. Het is een tussenstop. Je bent niet waar je wilt zijn, maar je bent ook niet meer waar je was. Blijf bewegen in de goede richting.",
-  "Het eten dat je vandaag laat staan, is de energie die je morgen krijgt. Elke gelogde maaltijd, elke bewuste keuze, bouwt het lichaam waar je naar verlangt. Houd het bij en wees eerlijk.",
-  "Tot falen gaan is geen ongeluk, het is de bedoeling. Op het punt waar je denkt dat er niets meer in zit, begint de groei. Ga voorbij het comfortabele en je spieren moeten wel meebewegen.",
-  "Er is niemand die dit voor je kan doen. Geen trainer tilt het gewicht voor je op, geen dokter eet voor je gezond. Dat is zwaar, maar ook het mooiste: de verdienste is helemaal van jou.",
-  "Een dip betekent niet dat het plan faalt. Het betekent dat je mens bent. Pak de draad op bij de volgende maaltijd, de volgende training. Het enige wat een dip erger maakt is een tweede dip uit schaamte.",
-  "Het zijn de ochtenden die het doen. Een goede dag begint vaak met een goede keuze om uit bed te komen. Win de ochtend en je hebt al een voorsprong op een dag waarin anderen nog aan het snoozen zijn.",
-  "Je was ooit iemand die zei dat dit nooit zou lukken. Kijk nu eens naar jezelf. Je traint, je logt, je let op wat je eet. Dat is geen kleine verandering, dat is een nieuw identiteitsverhaal.",
-  "Spieren komen niet van wensen. Ze komen van gewicht, volume, eten en slaap, in die volgorde, week na week. Er is geen snelkoppeling, maar het pad is helder en jij staat er al op.",
-  "Een training is nooit verloren tijd. Zelfs de slechtste training voedt het gevoel dat je iemand bent die dit doet. Identiteit wordt gebouwd door daden, niet door intenties.",
-  "Het kost je nu moeite, maar die moeite is tijdelijk. Het resultaat is permanent. Een uur zweten voor een leven lang trots, dat is een van de beste deals die je ooit kunt sluiten.",
-  "Als je vandaag zou stoppen, zou je je morgen slecht voelen. Als je doorgaat, voel je je morgen sterker. Het antwoord is al bekend. Het enige wat nog moet gebeuren is dat je het doet.",
-  "Het verleden is niet je beperking. Hoe je er vorig jaar uitzag, hoe je at, hoe je dacht: het is voorbij. Elke dag begint met een schone lei. Vul hem met wat je werkelijk wilt zijn.",
-  "Er komt een moment waarop je terugkijkt en denkt: ik had nooit gedacht dat ik zover zou komen. Dat moment ligt achter de weken waarin je doorging terwijl het niet leek te werken. Ga door.",
-  "Zeg niet dat je het probeert, zeg dat je het doet. Woorden bepalen hoe je hersenen werken. Wie het doet, is iemand die traint. Wie het probeert, is iemand die nog twijfelt. Kies voor doen.",
-  "De mensen die vandaag het hardst werken, zijn niet de talentvolsten maar de volhardendsten. Talent is een voorsprong, volharding is de finish. En volharding is iets wat je elke dag kunt kiezen.",
-  "Je lichaam herinnert zich elke training. Elke zware set, elk uur in de gym, elke bewuste maaltijd. Niets gaat verloren. Het stapelt zich op tot een versie van jou die niet meer terug wil.",
-  "Soms is de beste beslissing er een van de minuut: niet nu nadenken over wekenlang volhouden, maar alleen deze set, deze maaltijd, deze beslissing. Dag voor dag, minuut voor minuut, dat is hoe het werkt.",
-  "Wat je vandaag doet, bepaalt hoe je je over een maand voelt. Wil je dan trots zijn of spijt hebben? Het is geen filosofie, het is de simpele optelsom van dagen die je nu nog zelf kunt kleuren.",
-  "Het is geen schande om vermoeid te zijn. Het is een eer als je het gewicht toch optilt. Vermoeidheid is het bewijs dat je werk levert, en werk levert resultaat. Vertrouw het proces.",
-  "Als je wilt weten of je het meent, kijk dan naar wat je doet als niemand kijkt: op de dag dat het regent, de dag dat je vermoeid bent, de dag dat de snack naast je ligt. Daar zie je het karakter.",
-  "Iedere keer dat je kiest voor het zwaardere pad, wordt je wilskracht sterker. Het is een spier als elke andere. Je traint hem niet in comfort, maar in precies dit soort momenten.",
-  "Voor elke keer dat je dacht dat je het niet zou volhouden, ben je er nog. Voor elke twijfel die je overwon, ben je sterker geworden. Je bent resistenter dan je denkt. Vertrouw op wat je al bewees.",
-  "De grind is geen fase, het is een levensstijl. Er komt geen moment waarop alles makkelijk wordt, wel een moment waarop je ervan gaat houden. En dan wil je niets liever dan door blijven gaan.",
-  "Als je moe bent, rust dan, maar geef niet op. Het verschil is subtiel maar essentieel: rusten is een pauze in een verhaal dat doorgaat, opgeven is het einde van het verhaal. Kies de pauze.",
-  "Je hebt een plan, je hebt een schema, je hebt een doel. Het enige wat nog ontbreekt is de uitvoering van vandaag. En die ligt volledig in jouw handen. Ga naar binnen en maak het af.",
-  "Vergeet de snelle oplossingen. Je lichaam is gebouwd voor volharding, niet voor sprints. Het bouwt langzaam maar zeker, en wat langzaam wordt opgebouwd, blijft. Geduld is een kracht, geen gebrek.",
-  "Elke keer dat je een training logt, schrijf je een stukje geschiedenis. Over een jaar kun je terugbladeren en zien hoe ver je kwam. Zorg dat dat boek vol staat met dagen waar je trots op bent.",
-  "Je hebt al bewezen dat je het kunt: je staat hier. Je traint, je telt, je let op. De meeste mensen blijven bij dromen. Jij maakt het echt, een set tegelijk. Dat is iets om trots op te zijn.",
-  "Als je dit leest, is het tijd om te bewegen. Leg je telefoon weg, pak je spullen, ga. Over een uur ben je blij dat je het deed, en over een jaar ben je dankbaar dat je nooit stopte.",
-  "Het zware werk van vandaag is het gemak van morgen. Wat nu een worsteling is, wordt vanzelfsprekend als je blijft komen. Zo groeit alles: eerst met moeite, dan met gewoonte, dan met vanzelfsprekendheid.",
-  "Het enige wat je hoeft te doen is beter zijn dan gisteren. Niet beter dan een ander, niet perfect, alleen een beetje beter. Honderd dagen lang een beetje beter, en je bent een ander mens.",
-  "Je weet hoe het voelt om op te geven: een korte opluchting en dan lang spijt. Je weet ook hoe het voelt om door te zetten: even pijn en dan een groot gevoel van kracht. Kies wat je al kent als beter.",
-  "De koude bank, de warme deken, de koekjes in de kast: ze zijn er morgen ook nog. Je training en je kans op een betere versie van jezelf zijn er alleen vandaag. Kies voor wat niet terugkomt.",
-  "Winter arc is geen tijdelijke stunt, het is een bewijs. Bewijs dat je kunt wat je jezelf beloofde, ook als het donker is en niemand kijkt. Aan het einde van de winter heb je iets wat niemand je afneemt.",
-  "Je zegt dat het zwaar is. Ja, dat klopt. Maar zwaar is precies waarom het iets waard is. Wat makkelijk is, kan iedereen. Jij kiest voor wat zwaar is en daardoor word je iemand die weinig anderen zijn.",
-  "Stop met wachten op het perfecte moment. Er bestaat geen perfect moment, alleen dit moment. Begin met wat je hebt, waar je bent, zoals je je voelt. Het resultaat komt van beginnen, niet van wachten.",
-  "Het gewicht op de stang is niet het echte gewicht. Het echte gewicht is de twijfel in je hoofd, de uitvlucht, de smoes. Til die eerst op en de stang voelt aanzienlijk lichter.",
-  "Je bent niet alleen. Overal staan mensen op dit moment in de kou te trainen, hun maaltijden te loggen en nee te zeggen tegen een snack. Je bent onderdeel van een leger van mensen die niet opgeven. Sluit je aan."
-];
+/* ============ Meldingen: berichten per slot ============ */
+/* Alles hieronder is Engelse tekst voor de pushmeldingen. De app zelf blijft Nederlands. */
+const POOLS = {
+  morning: [
+    `bro wake the fuck up, you've been "almost there" for 3 years`,
+    `you're closer to abs than you've ever been. don't flinch now`,
+    `still in bed? your future self is embarrassed to know you`,
+    `you said "this week for real" last week. you're a liar with a gym membership`,
+    `5 more minutes. that's how you got here. get up`,
+    `you always wanted to be lean. you're like 10% away. stop being a bitch about the last 10%`,
+    `nobody's coming to save you. not your mom, not the algorithm`,
+    `main character in your head, NPC in real life. fix that today`,
+    `you've been close like 4 times and quit every single time. this time you go all the way`,
+    `dude. just. stand up`,
+    `you're literally one clean month from the body you keep talking about. one`,
+    `your alarm has more discipline than you. say sorry to it`,
+    `every day you delay, someone with worse genetics and better habits passes you. fr`,
+    `the guy you want to be already trained today. you're still reading this in bed`,
+    `you've come too far to be mid now. get up`,
+    `your abs have been "loading" since 2023`,
+    `the gym doesn't care that you're tired. neither do i`,
+    `nobody ever got lean by thinking about it in bed`,
+    `you're so close. the only thing in the way is you. get up`,
+    `today is either day 1 of the real thing or day 400 of the fake one. pick`,
+    `the sixpack is literally there. it's just under your excuses`,
+    `3 years ago you promised yourself this. don't let him down again`,
+    `your future self is texting you rn: "please". get up`,
+    `crazy how you have energy for scrolling at 2am but not for this`,
+    `imagine actually going all in for once. just once. wild concept right`,
+    `you're not behind, you're just bad at starting. start`,
+    `you always quit right before it gets hard. that's why you're here again`,
+    `be the guy your 20 year old self thought you'd be`,
+    `"i'll start monday" is the loser anthem. it's not monday. it's today`,
+    `the mirror looks different in 8 weeks if you stop being a coward today`
+  ],
+  checkin: [
+    `yo, how's it going? or are you being useless again`,
+    `what have you actually done so far? done, not "planning to", you clown`,
+    `you're lowkey doing well. don't fumble it like usual`,
+    `you're on your phone rn. i can tell. put it down`,
+    `everyone's improving except you, apparently`,
+    `be honest, are you locked in or just cosplaying a gym guy`,
+    `last month you said you'd be further by now. what happened, besides excuses`,
+    `you're not tired, you're soft. yeah i said it`,
+    `you've been consistent lately. that's rare for you. keep it that way`,
+    `i'm asking once: are you on it or not`,
+    `you're behind your own plan. that's genuinely embarrassing`,
+    `how bad do you want this? because the effort says "not much"`,
+    `who's winning today, you or the couch`,
+    `you're closer than you think. you're also lazier than you think. both are true`,
+    `lowkey proud of how you've been doing. don't make me regret saying that`,
+    `quick check: are you doing the thing or just talking about the thing`,
+    `you said "all in" and then did like 70%. we all saw it`,
+    `wasted any time today yet? yes? stop`,
+    `the sixpack doesn't come from good intentions, clown`,
+    `put your phone down, it's making you lazy and stupid`,
+    `somewhere someone is training harder than you right now. they don't even know you exist`,
+    `you're way closer than last time. so why are you acting like you're done`,
+    `be honest, is this locked in or is this just your personality now`,
+    `you're one disciplined month from what you've wanted for years. one. stop dragging it`,
+    `how many times are you gonna "restart"? asking for the version of you that's tired of it`,
+    `are you doing what you said you'd do today? yes or no, don't think about it`,
+    `hit your protein yet or are you winging it again`,
+    `it's not hard. it's just boring. do the boring thing`,
+    `you can be mid forever or locked in for a few months. that's literally the deal`
+  ],
+  predanger: [
+    `5pm. in an hour you start folding like a lawn chair. don't`,
+    `you'll be standing at that cupboard again soon. decide now`,
+    `you've been good all day. don't throw it away for some chips like a toddler`,
+    `6pm is your weakest hour and you know it. so be better than 6pm`,
+    `get the junk out of sight. now. you know yourself, unfortunately`,
+    `in an hour you start negotiating with yourself. you always lose those negotiations`,
+    `almost evening. this is the real test, the rest was free`,
+    `5pm. in 1 hour your brain starts lying to you. don't believe it`,
+    `today was clean so far. the next 5 hours decide if it counts`,
+    `you've got one more test today and you always fail it. not today though, right`,
+    `have a plan for 6pm. walk, tea, shower, anything. or the kitchen has one for you`,
+    `your cravings are scheduled like a bad meeting. 6pm sharp. skip it`,
+    `you've come this far. losing to a bag of chips is a stupid way to lose`,
+    `the 7pm version of you is dumb. so decide now like the smart one`
+  ],
+  food1: [
+    `log your first meal. not logged = didn't happen = lying to yourself`,
+    `log it. now. not "later", you never do later`,
+    `logging or pretending it didn't count? classic you`,
+    `first meal in the app. 2 minutes. stop whining`,
+    `log it or you're guessing. you've been guessing badly for years`,
+    `logged yet? no? it's one tap, you absolute clown`,
+    `log meal 1. 30 seconds. you've wasted more time than that on tiktok already`,
+    `first meal, log it. don't make me ask twice`,
+    `if it's not in the app it didn't happen. if it did happen, you're lying`,
+    `log it. the sixpack runs on data`,
+    `bro just log it. a clean log is half the diet`,
+    `log it, lazy`
+  ],
+  food2: [
+    `log meal two. including that "tiny snack", yes, i know`,
+    `log everything. even what "didn't count"`,
+    `if you're scared to log it you shouldn't have eaten it`,
+    `log it. the sixpack is watching`,
+    `i'm waiting. log it`,
+    `log honestly. no "roughly". you're not that smart`,
+    `log meal 2. the whole thing. even the bites you ate standing up`,
+    `honest log or no log. actually no, honest log`,
+    `you're two thirds through the day. log it and stay clean`,
+    `log it before you "forget" on purpose`,
+    `logging takes 20 seconds. failing takes years`,
+    `log it. you know exactly what you ate`
+  ],
+  food3: [
+    `log your last meal. kitchen closes after this`,
+    `last meal, last log. one hour left, then you're done`,
+    `what you don't log shows up on the scale tomorrow. no hiding`,
+    `last log of the day. no "just one more thing" after it`,
+    `log it. you've held up all day, close it out right`,
+    `log it and then shut up about food. also to yourself`,
+    `last log of the day. make it count`,
+    `log your last meal. kitchen closes in an hour, not a drill`,
+    `last meal. log it. then keep your hands out of the cupboards`,
+    `finish the day on a clean log. you did the hard part`,
+    `log it honest. tomorrow's scale doesn't care about your feelings`,
+    `log it. then we don't talk about food anymore`
+  ],
+  danger: [
+    `6pm. the hour where you fold every single day. not today, right`,
+    `yeah it's that time again. the voice in your head starts now. ignore it`,
+    `"just one" is how every night starts. and every night ends with a bag of chips`,
+    `you worked all day and you're gonna throw it away for snacks? weak`,
+    `lowkey sad that you have to decide this every night. decide once, now, done`,
+    `this is where most people cave. you're supposed to be the exception`,
+    `hungry or bored? you know which. don't lie to me`,
+    `it's 6pm and you're already negotiating in your head. i see it. stop`,
+    `whoever wins this hour wins the day. you've been winning lately. keep going`,
+    `6pm. kitchen brain is awake. ignore it like a bad ex`,
+    `you have exactly one job tonight: do nothing stupid`,
+    `how many times do you need to learn this lesson. you can do it. do it`,
+    `you're in the danger zone and reading texts from a bot. good. stay busy`,
+    `the next 5 hours are the difference between "almost" and "done"`,
+    `the snack won't fix your boredom. it never has`,
+    `"i deserve it" is a lie your brain tells you around 6pm. you deserve results`,
+    `lock in. the evening is the final boss`,
+    `you've lost this hour before. you know the moves now. play differently`
+  ],
+  kitchen: [
+    `8pm. kitchen's closed. done`,
+    `everything you eat now is a choice against the sixpack`,
+    `you're not grabbing a snack rn, right? bro. BRO`,
+    `this isn't hunger, it's habit. and you know it`,
+    `water. that's it. that's the menu`,
+    `closed. actually closed. also for "just looking" in the fridge`,
+    `you're really about to ruin your whole day for a snack. pathetic`,
+    `kitchen closed bro`,
+    `every bite from now on you have to explain to yourself tomorrow`,
+    `8pm. you did all the hard work already. don't be the idiot who throws it away`,
+    `8pm. kitchen closed. go be an adult about it`,
+    `not even "a little bit". closed means closed`,
+    `every night you stay out of that kitchen is another step to the sixpack`,
+    `you wanted this. here it is. the boring part`,
+    `that craving is a toddler. don't give it the iPad`,
+    `you're so close. why would you do this to yourself`,
+    `kitchen: closed. fridge: not your friend. you: stronger than this`,
+    `stop. step away from the pantry`,
+    `you've been doing so well. imagine messing it up for a stale biscuit`,
+    `closing time. get out`
+  ],
+  evening: [
+    `9pm and still awake, so still tempted. go do something else`,
+    `you're on the couch thinking about the kitchen. i see you`,
+    `if you get up for a snack right now you're cooked fr`,
+    `drink tea, wait 20 min. then you'll know if it was real hunger`,
+    `the fridge has nothing for you. it really doesn't`,
+    `two more hours. you held out all day, finish it`,
+    `same story every night. when are you done being this guy`,
+    `don't. whatever you're about to do. don't`,
+    `go shower or something. anything but that kitchen`,
+    `9pm. the danger hours are almost done. don't fumble now`,
+    `your stomach isn't talking. your brain is bored. different thing`,
+    `3 more hours of not being stupid. you can do that`,
+    `thinking about food right now means you're bored. do literally anything else`,
+    `watch a show, game, call someone. just not the fridge`,
+    `you've said no 100 times. one more`,
+    `nobody's watching but you'll know tomorrow`,
+    `the pantry is calling. it's a scam call. don't pick up`,
+    `brush your teeth. instantly makes food feel gross`,
+    `the snack tastes good for 2 minutes. the regret lasts till tomorrow lunch`
+  ],
+  review: [
+    `day's over. was this one to be proud of or just mid again`,
+    `honest rating for today. under a 7? then you know what to do tomorrow`,
+    `everything logged? workout done? if not, you wasted a day, congrats`,
+    `if tomorrow looks like today, where are you in a year`,
+    `did you earn what you want tomorrow or are you just wishing like a kid at a birthday cake`,
+    `would you hire yourself as a gym buddy rn`,
+    `you were probably scrolling. was it worth it`,
+    `another "almost" day. how many more do you need`,
+    `good day. don't get comfy. one good day is a warm-up`,
+    `10pm. day's done. did you move closer or did you just exist`,
+    `rate your discipline today out of 10. now rate your effort. why's the second one lower`,
+    `did you do what you said this morning? yes or no`,
+    `whatever you did today you have to repeat 60 more times for the sixpack. was it repeatable`,
+    `good job today. no seriously. don't let it go to your head`,
+    `you either leveled up today or stayed exactly the same. which was it`,
+    `tomorrow-you is already judging today-you`,
+    `what's the one thing you'd do differently today. fix it tomorrow`,
+    `all logged, slept on time, gym done? that's a W. otherwise L`
+  ],
+  last: [
+    `11pm. bed. not the fridge, you pathetic clown`,
+    `sleep bro. muscles don't grow while you snack`,
+    `what you eat now comes back tomorrow as regret`,
+    `what you're looking for in the kitchen is sleep. for real`,
+    `phone down, lights out. tomorrow again, better`,
+    `you were so close today. don't ruin it in the last hour`,
+    `sleep. tomorrow you get another shot at not being an NPC`,
+    `you're 1 clean stretch away from the body you always said you wanted. go to bed`,
+    `11pm. you survived the danger window. now sleep like you earned it`,
+    `bed. the sixpack gets built while you sleep`,
+    `no midnight snack. the midnight version of you is a liar`,
+    `phone away. sleep is the cheapest supplement there is`,
+    `you did it. one more day closer. sleep`,
+    `bed now. tomorrow you do it again, and again, until it's done`,
+    `every night you don't snack is a deposit. sleep`,
+    `hit the pillow. don't talk to the fridge`
+  ]
+};
+const POOL_LABELS = {
+  morning: "Ochtend", checkin: "Check-in", predanger: "Voor de gevaarlijke uren (17:00)",
+  food1: "Eten loggen 1", food2: "Eten loggen 2", food3: "Eten loggen 3 (laatste)",
+  danger: "Gevaarlijke uren (18:00)", kitchen: "Keuken dicht (20:00)", evening: "Avond (21:00)",
+  review: "Dagreview (22:00)", last: "Laatste waarschuwing (23:00)"
+};
 
 /* ============ Meldingen (ntfy.sh) ============ */
+const NOTIF_REV = 2;
 function defaultNotifs() {
+  const mk = (id, title, time, pool, prio, tags, preview) => ({ id: id, on: true, title: title, time: time, until: "", kind: "pool", pool: pool, text: "", prio: prio, tags: tags, preview: !!preview });
   return [
-    { id: "n-stop", on: true, title: "Stop met eten", time: "20:00", until: "", kind: "text", text: "Het is 20:00. Niet meer eten vandaag, dat is het plan om af te vallen. Sluit de keuken, drink water of thee en wees trots dat je dit volhoudt." },
-    { id: "n-log-ontbijt", on: true, title: "Log je ontbijt", time: "11:00", until: "", kind: "text", text: "Tijd om je ontbijt te loggen in de Virtuafood app." },
-    { id: "n-log-lunch", on: true, title: "Log je lunch", time: "15:00", until: "", kind: "text", text: "Tijd om je lunch te loggen in de Virtuafood app." },
-    { id: "n-log-avond", on: true, title: "Log je avondeten", time: "20:00", until: "", kind: "text", text: "Tijd om je avondeten te loggen in de Virtuafood app." },
-    { id: "n-quote", on: true, title: "Goedemorgen, tijd om te grinden", time: "07:00", until: "", kind: "quote", text: "" }
+    mk("n-morning", "up.", "07:00", "morning", 4, "alarm_clock", true),
+    mk("n-c1", "check-in", "09:30", "checkin", 3, "eyes"),
+    mk("n-c2", "check-in", "12:00", "checkin", 3, "eyes"),
+    mk("n-f1", "food log", "13:00", "food1", 3, "fork_and_knife"),
+    mk("n-c3", "check-in", "15:00", "checkin", 3, "eyes"),
+    mk("n-f2", "food log", "16:00", "food2", 3, "fork_and_knife"),
+    mk("n-pre", "5pm", "17:00", "predanger", 4, "warning"),
+    mk("n-d18", "6pm", "18:00", "danger", 4, "rotating_light"),
+    mk("n-f3", "last meal log", "19:00", "food3", 4, "fork_and_knife"),
+    mk("n-s20", "kitchen closed", "20:00", "kitchen", 5, "no_entry_sign"),
+    mk("n-e21", "9pm", "21:00", "evening", 4, "skull"),
+    mk("n-r22", "day review", "22:00", "review", 3, "scales"),
+    mk("n-l23", "bed.", "23:00", "last", 4, "zzz")
   ];
 }
 function normalizeNotif(n) {
+  let kind = n.kind === "pool" ? "pool" : "text", pool = POOLS[n.pool] ? n.pool : "checkin";
+  if (n.kind === "quote") { kind = "pool"; pool = "morning"; }
+  const prio = Math.min(5, Math.max(1, parseInt(n.prio) || 3));
   return {
     id: n.id || genId(),
     on: n.on !== false,
     title: n.title == null ? "" : String(n.title),
     time: isHM(n.time) ? n.time : "12:00",
     until: isHM(n.until) ? n.until : "",
-    kind: n.kind === "quote" ? "quote" : "text",
-    text: n.text == null ? "" : String(n.text)
+    kind: kind,
+    pool: pool,
+    text: n.text == null ? "" : String(n.text),
+    prio: prio,
+    tags: n.tags == null ? "" : String(n.tags),
+    preview: !!n.preview
   };
 }
 
@@ -713,6 +927,7 @@ function normalizeDay(d) {
     ex.name = ex.name == null ? "Oefening" : String(ex.name);
     ex.muscle = ex.muscle == null ? "" : String(ex.muscle);
     ex.pattern = ICONS[ex.pattern] ? ex.pattern : "press";
+    ex.cardio = !!ex.cardio;
     ex.sets = Math.max(1, parseInt(ex.sets) || 1);
     ex.rest = Math.max(0, parseInt(ex.rest) || 0);
     ex.repsLabel = ex.repsLabel == null ? "" : String(ex.repsLabel);
@@ -754,11 +969,21 @@ function migrate(s) {
   if (!s.logs || typeof s.logs !== "object") s.logs = {};
   if (!Array.isArray(s.history)) s.history = [];
   s.history.forEach(h => { if (h && !h.id) h.id = genId(); });
-  s.prefs = Object.assign({ autoAdvance: true, sound: true, wakeLock: true, notifOn: false, notifStatus: "", lastQuote: -1 }, s.prefs || {});
+  s.prefs = Object.assign({ autoAdvance: true, sound: true, wakeLock: true, notifOn: false, notifStatus: "" }, s.prefs || {});
   if (!s.prefs.ntfyTopic) s.prefs.ntfyTopic = "training-" + randomId(10);
+  if (!s.notifSent || typeof s.notifSent !== "object") s.notifSent = {};
+
+  /* Nieuwe meldingen (v13): standaardlijst vervangt de oude lijst, al ingeplande meldingen worden opnieuw bekeken. */
+  if ((parseInt(s.prefs.notifRev) || 0) < NOTIF_REV) {
+    s.prefs.notifs = defaultNotifs();
+    s.prefs.notifRev = NOTIF_REV;
+    s.notifSent = {};
+    delete s.prefs.lastQuote;
+  }
   if (!Array.isArray(s.prefs.notifs)) s.prefs.notifs = defaultNotifs();
   s.prefs.notifs = s.prefs.notifs.filter(n => n && typeof n === "object").map(normalizeNotif);
-  if (!s.notifSent || typeof s.notifSent !== "object") s.notifSent = {};
+  if (!s.prefs.recent || typeof s.prefs.recent !== "object") s.prefs.recent = {};
+
   if (!s.session || typeof s.session !== "object" || !s.session.date) s.session = { date: todayStr(), days: {}, pos: { d: 0, e: 0 } };
   if (!s.session.days || typeof s.session.days !== "object") s.session.days = {};
   if (!s.session.pos) s.session.pos = { d: 0, e: 0 };
@@ -808,7 +1033,7 @@ function allVariants(ex) {
 }
 function daySession(day, create) {
   let ds = store.session.days[day.key];
-  if (!ds && create) ds = store.session.days[day.key] = { startedAt: Date.now(), sets: {} };
+  if (!ds && create) ds = store.session.days[day.key] = { startedAt: Date.now(), sets: {}, kg: {} };
   return ds || null;
 }
 function setData(day, vid, n, create) {
@@ -817,12 +1042,12 @@ function setData(day, vid, n, create) {
   let e = ds.sets[vid];
   if (!e) { if (!create) return null; e = ds.sets[vid] = {}; }
   let s = e[n];
-  if (!s) { if (!create) return null; s = e[n] = { kg: "", reps: "", done: false }; }
+  if (!s) { if (!create) return null; s = e[n] = { kg: "", reps: "", min: "", done: false }; }
   return s;
 }
 function doneSetsIn(ds, vid) {
   const e = ds && ds.sets && ds.sets[vid]; if (!e) return [];
-  return Object.keys(e).map(Number).sort((a, b) => a - b).filter(n => e[n] && e[n].done).map(n => ({ n: n, kg: e[n].kg || "", reps: e[n].reps || "" }));
+  return Object.keys(e).map(Number).sort((a, b) => a - b).filter(n => e[n] && e[n].done).map(n => ({ n: n, kg: e[n].kg || "", reps: e[n].reps || "", min: e[n].min || "" }));
 }
 function doneCount(day, ex) {
   const v = variantFor(ex);
@@ -833,12 +1058,12 @@ function hasDone(ds) {
   if (!ds || !ds.sets) return false;
   return Object.keys(ds.sets).some(vid => doneSetsIn(ds, vid).length > 0);
 }
-function recordLog(vid, n, kg, reps) {
+function recordLog(vid, n, data) {
   const t = todayStr();
   const arr = store.logs[vid] || (store.logs[vid] = []);
   let e = arr[arr.length - 1];
   if (!e || e.date !== t) { e = { date: t, sets: {} }; arr.push(e); if (arr.length > 40) arr.shift(); }
-  e.sets[n] = { kg: kg || "", reps: reps || "" };
+  e.sets[n] = { kg: (data && data.kg) || "", reps: "", min: (data && data.min) || "" };
 }
 function removeLog(vid, n) {
   const arr = store.logs[vid]; if (!arr || !arr.length) return;
@@ -857,19 +1082,31 @@ function bestKg(vid) {
   (store.logs[vid] || []).forEach(e => Object.keys(e.sets || {}).forEach(n => { const k = parseNum(e.sets[n].kg); if (k > best) best = k; }));
   return best;
 }
-function suggestFor(ds, vid, n) {
-  const last = lastEntry(vid);
-  const ls = last && last.sets ? last.sets[n] : null;
-  let kg = (ls && ls.kg) || "", reps = (ls && ls.reps) || "";
-  if (!kg) {
-    const e = ds && ds.sets ? ds.sets[vid] : null;
-    for (let i = n - 1; i >= 1 && !kg; i--) if (e && e[i] && e[i].kg) kg = e[i].kg;
-  }
-  return { kg: kg, reps: reps };
+function lastKg(vid) {
+  const last = lastEntry(vid); if (!last) return "";
+  const keys = Object.keys(last.sets).map(Number).sort((a, b) => a - b);
+  for (const k of keys) if (last.sets[k].kg) return last.sets[k].kg;
+  return "";
+}
+function lastMin(vid) {
+  const last = lastEntry(vid); if (!last) return "";
+  const keys = Object.keys(last.sets).map(Number).sort((a, b) => a - b);
+  for (const k of keys) if (last.sets[k].min) return last.sets[k].min;
+  return "";
+}
+function currentKg(ds, vid) { return ds && ds.kg && ds.kg[vid] != null ? ds.kg[vid] : ""; }
+/* Gewicht van de oefening ook doorzetten naar al afgevinkte sets van vandaag. */
+function applyKg(day, vid) {
+  const ds = daySession(day); if (!ds || !ds.sets || !ds.sets[vid]) return;
+  const kg = currentKg(ds, vid);
+  Object.keys(ds.sets[vid]).forEach(n => {
+    const s = ds.sets[vid][n];
+    if (s && s.done) { s.kg = kg; recordLog(vid, Number(n), { kg: kg }); }
+  });
 }
 function buildEntry(day, ds, date) {
   if (!ds) return null;
-  let setsDone = 0, setsTotal = 0, volume = 0;
+  let setsDone = 0, setsTotal = 0, cardioMin = 0;
   const exercises = [], skipped = [];
   day.exercises.forEach(ex => {
     setsTotal += variantFor(ex).sets;
@@ -878,13 +1115,13 @@ function buildEntry(day, ds, date) {
       const sets = doneSetsIn(ds, v.id); if (!sets.length) return;
       any = true;
       setsDone += sets.length;
-      sets.forEach(s => { volume += parseNum(s.kg) * parseNum(s.reps); });
-      exercises.push({ name: v.name, muscle: ex.muscle, fail: true, target: v.sets + " × " + v.repsLabel, sets: sets.map(s => ({ kg: s.kg, reps: s.reps })) });
+      if (ex.cardio) sets.forEach(s => { cardioMin += parseNum(s.min); });
+      exercises.push({ name: v.name, muscle: ex.muscle, cardio: !!ex.cardio, fail: true, target: ex.cardio ? v.repsLabel : v.sets + " sets tot falen", sets: sets.map(s => ({ kg: s.kg, reps: "", min: s.min })) });
     });
     if (!any) skipped.push(variantFor(ex).name);
   });
   if (!setsDone) return null;
-  return { id: genId(), date: date, dayKey: day.key, dayName: day.name, startedAt: ds.startedAt || null, endedAt: ds.lastAt || null, setsDone: setsDone, setsTotal: setsTotal, volume: Math.round(volume), exercises: exercises, skipped: skipped, note: "" };
+  return { id: genId(), date: date, dayKey: day.key, dayName: day.name, startedAt: ds.startedAt || null, endedAt: ds.lastAt || null, setsDone: setsDone, setsTotal: setsTotal, volume: 0, cardioMin: Math.round(cardioMin), exercises: exercises, skipped: skipped, note: "" };
 }
 function pushHistory(entry) {
   store.history.push(entry);
@@ -1047,18 +1284,71 @@ setInterval(() => {
 const NTFY_URL = "https://ntfy.sh";
 let planning = false;
 
-async function ntfyPublish(title, message, atMs) {
+async function ntfyPublish(title, message, atMs, opts) {
   const body = { topic: store.prefs.ntfyTopic, title: title, message: message };
   if (atMs) body.delay = String(Math.floor(atMs / 1000));
+  if (opts) {
+    if (opts.prio) body.priority = opts.prio;
+    if (opts.tags) body.tags = String(opts.tags).split(",").map(t => t.trim()).filter(Boolean);
+  }
+  try { if (location.protocol === "https:") body.click = location.origin + location.pathname; } catch (e) {}
   const r = await fetch(NTFY_URL, { method: "POST", body: JSON.stringify(body) });
   if (!r.ok) throw new Error("ntfy gaf status " + r.status);
 }
-function pickQuote() {
-  let i = Math.floor(Math.random() * QUOTES.length);
-  if (QUOTES.length > 1 && i === store.prefs.lastQuote) i = (i + 1) % QUOTES.length;
-  store.prefs.lastQuote = i;
-  return QUOTES[i];
+
+/* Kies een bericht uit een pool. Onthoudt de helft van de pool, zodat dezelfde tekst niet snel terugkomt. */
+function pickFrom(pool) {
+  const arr = POOLS[pool] || [];
+  if (!arr.length) return " ";
+  const recent = store.prefs.recent[pool] || (store.prefs.recent[pool] = []);
+  const idxs = arr.map((_, i) => i).filter(i => recent.indexOf(i) === -1);
+  const list = idxs.length ? idxs : arr.map((_, i) => i);
+  const i = list[Math.floor(Math.random() * list.length)];
+  recent.push(i);
+  const keep = Math.max(1, Math.floor(arr.length / 2));
+  while (recent.length > keep) recent.shift();
+  return arr[i];
 }
+
+/* Eerstvolgende training in de rotatie: de dag na de laatst getrainde dag. */
+function lastTrainedDayKey() {
+  let bestKey = null, bestAt = 0;
+  Object.keys(store.session.days || {}).forEach(k => {
+    const ds = store.session.days[k];
+    if (hasDone(ds) && (ds.lastAt || 0) >= bestAt) { bestAt = ds.lastAt || 1; bestKey = k; }
+  });
+  if (bestKey) return bestKey;
+  const asc = historyAsc();
+  for (let i = asc.length - 1; i >= 0; i--) if (store.schema.some(d => d.key === asc[i].dayKey)) return asc[i].dayKey;
+  return null;
+}
+function workoutPreview() {
+  if (!store.schema.length) return "";
+  const lastKey = lastTrainedDayKey();
+  const li = lastKey ? store.schema.findIndex(d => d.key === lastKey) : -1;
+  const ni = (li + 1) % store.schema.length;
+  const day = store.schema[ni];
+  const lifts = day.exercises.filter(e => !e.cardio);
+  let mins = 0;
+  day.exercises.forEach(e => { mins += e.cardio ? 12 : e.sets * (60 + e.rest) / 60; });
+  mins = Math.round(mins / 5) * 5;
+  let txt = "Next up: Day " + (ni + 1) + " · " + day.name + " · " + lifts.length + " exercises + cardio · ~" + mins + " min";
+  const first = lifts[0];
+  if (first) {
+    const v = variantFor(first), kg = lastKg(v.id);
+    txt += "\nFirst: " + v.name + (kg ? ", last time " + kg + " kg" : "");
+  }
+  return txt;
+}
+function buildMessage(nt) {
+  if (nt.kind === "pool") {
+    let m = pickFrom(nt.pool);
+    if (nt.preview) { const p = workoutPreview(); if (p) m += "\n" + p; }
+    return m;
+  }
+  return nt.text || " ";
+}
+
 /* Tijdstip (ms) voor een melding op een bepaalde dag. Met "tot" kiest hij een willekeurig moment in dat venster. */
 function notifTime(nt, day, now) {
   if (!isHM(nt.time)) return null;
@@ -1090,8 +1380,8 @@ async function planNotifications(manual) {
         if (store.notifSent[key]) continue;
         const at = notifTime(nt, day, now);
         if (!at || at > limit) continue;
-        const msg = nt.kind === "quote" ? pickQuote() : nt.text;
-        await ntfyPublish(nt.title || "Training", msg || " ", at);
+        const msg = buildMessage(nt);
+        await ntfyPublish(nt.title || "Training", msg || " ", at, { prio: nt.prio, tags: nt.tags });
         store.notifSent[key] = at;
         added++;
       }
@@ -1109,13 +1399,10 @@ async function planNotifications(manual) {
 
 /* Wat komt er na deze rust? */
 function nextUpText(day, ex, v) {
-  const ds = daySession(day);
   for (let i = 1; i <= v.sets; i++) {
     const s = setData(day, v.id, i, false);
     if (s && s.done) continue;
-    const sug = suggestFor(ds, v.id, i);
-    const kg = (s && s.kg) || sug.kg, reps = (s && s.reps) || sug.reps;
-    return "Set " + i + " van " + v.sets + (kg || reps ? " · " + fmtSet({ kg: kg, reps: reps }) : "");
+    return "Set " + i + " van " + v.sets + " · tot falen";
   }
   const nx = day.exercises[day.exercises.indexOf(ex) + 1];
   return nx ? variantFor(nx).name : "Overzicht";
@@ -1184,14 +1471,18 @@ function toggleSet(day, ex, n) {
   ensureToday();
   const v = variantFor(ex);
   const s = setData(day, v.id, n, true);
+  const ds = daySession(day, true);
+  if (!ds.kg) ds.kg = {};
   clearTimeout(autoAdvanceHandle);
   if (!s.done) {
-    const sug = suggestFor(daySession(day), v.id, n);
-    if (!s.kg && sug.kg) s.kg = sug.kg;
-    if (!s.reps && sug.reps) s.reps = sug.reps;
+    if (!ex.cardio) {
+      const kg = currentKg(ds, v.id) || lastKg(v.id) || "";
+      if (kg && !ds.kg[v.id]) ds.kg[v.id] = kg;
+      s.kg = kg;
+    }
     s.done = true;
-    daySession(day).lastAt = Date.now();
-    recordLog(v.id, n, s.kg, s.reps);
+    ds.lastAt = Date.now();
+    recordLog(v.id, n, { kg: s.kg, min: s.min });
     const complete = isComplete(day, ex);
     const workoutDone = complete && day.exercises.every(e => isComplete(day, e));
     if (ex.rest > 0 && !workoutDone) startRestTimer(ex.rest, v.id, n, nextUpText(day, ex, v));
@@ -1215,14 +1506,18 @@ function toggleSet(day, ex, n) {
 
 function renderDoneScreen(day, card) {
   const ds = daySession(day);
-  let totalSets = 0, totalPossible = 0, reps = 0, volume = 0;
+  let totalSets = 0, totalPossible = 0, exDone = 0, cardioMin = 0;
   const listHtml = day.exercises.map((ex, i) => {
     const v = variantFor(ex), done = doneCount(day, ex), complete = done >= v.sets;
     totalSets += done; totalPossible += v.sets;
-    allVariants(ex).forEach(av => doneSetsIn(ds, av.id).forEach(s => { volume += parseNum(s.kg) * parseNum(s.reps); reps += parseNum(s.reps); }));
-    const setsTxt = doneSetsIn(ds, v.id).map(fmtSet).join(" · ");
+    if (complete) exDone++;
+    if (ex.cardio) doneSetsIn(ds, v.id).forEach(s => { cardioMin += parseNum(s.min); });
+    const sets = doneSetsIn(ds, v.id);
+    let setsTxt;
+    if (ex.cardio) setsTxt = sets.map(fmtSet).join(" · ");
+    else { const kg = currentKg(ds, v.id); setsTxt = sets.length ? sets.length + " sets" + (kg ? " · " + kg + " kg" : "") : ""; }
     return '<button class="summary-item ' + (complete ? "complete" : "") + '" data-goto="' + i + '">' +
-      '<div><div class="summary-name">' + escapeHtml(v.name) + ' 🔥</div>' +
+      '<div><div class="summary-name">' + escapeHtml(v.name) + (ex.cardio ? " 🏃" : " 🔥") + '</div>' +
       '<div class="summary-sub">' + escapeHtml(setsTxt || ex.muscle) + '</div></div>' +
       '<div class="summary-right"><span>' + (complete ? "✅" : "⬜") + '</span> <span class="summary-sub">' + done + "/" + v.sets + '</span></div></button>';
   }).join("");
@@ -1230,7 +1525,7 @@ function renderDoneScreen(day, card) {
   let title, sub, muted = false;
   if (totalSets === 0) { title = "Nog niets gelogd"; sub = "Tik op een oefening om te beginnen."; muted = true; }
   else if (totalSets < totalPossible) { title = "Overzicht"; sub = totalSets + " van " + totalPossible + " sets gedaan. Tik op een oefening om verder te gaan. Wat openstaat wordt om 03:00 automatisch opgeslagen in je geschiedenis."; }
-  else { title = "Workout compleet"; sub = escapeHtml(day.name) + " · alle sets gedaan. Wordt om 03:00 automatisch opgeslagen in je geschiedenis."; }
+  else { title = "Workout compleet"; sub = escapeHtml(day.name) + " · alles tot falen gedaan. Wordt om 03:00 automatisch opgeslagen in je geschiedenis."; }
 
   card.innerHTML =
     '<div class="done-screen">' +
@@ -1238,8 +1533,8 @@ function renderDoneScreen(day, card) {
     '<p class="sub">' + sub + '</p>' +
     '<div class="stats-grid">' +
       '<div class="stat-box"><div class="stat-val">' + totalSets + "/" + totalPossible + '</div><div class="stat-lbl">sets</div></div>' +
-      '<div class="stat-box"><div class="stat-val">' + fmtNum(volume) + '</div><div class="stat-lbl">kg volume</div></div>' +
-      '<div class="stat-box"><div class="stat-val">' + fmtNum(reps) + '</div><div class="stat-lbl">reps</div></div>' +
+      '<div class="stat-box"><div class="stat-val">' + exDone + "/" + day.exercises.length + '</div><div class="stat-lbl">oefeningen</div></div>' +
+      '<div class="stat-box"><div class="stat-val">' + fmtNum(cardioMin) + '</div><div class="stat-lbl">min cardio</div></div>' +
     '</div>' +
     '<div class="summary-list">' + listHtml + '</div>' +
     '<div class="nav-row"><button class="nav-btn" id="btnPrev">Vorige</button></div>' +
@@ -1267,26 +1562,38 @@ function renderCard() {
   const ex = day.exercises[exIndex];
   const v = variantFor(ex);
   const ds = daySession(day);
+  const isCardio = !!ex.cardio;
 
-  let setsHtml = '<div class="set-row set-head" aria-hidden="true"><span class="set-num"></span><span class="set-h">kg</span><span class="set-x"></span><span class="set-h">reps</span><span class="set-h btn-col"></span></div>';
-  for (let s = 1; s <= v.sets; s++) {
-    const d = setData(day, v.id, s, false) || { kg: "", reps: "", done: false };
-    const sug = suggestFor(ds, v.id, s);
-    setsHtml += '<div class="set-row ' + (d.done ? "done" : "") + '">' +
-      '<span class="set-num">Set ' + s + ' 🔥</span>' +
-      '<input class="set-input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" data-set="' + s + '" data-k="kg" value="' + escapeHtml(d.kg) + '" placeholder="' + escapeHtml(sug.kg || "–") + '" aria-label="Gewicht in kg, set ' + s + '">' +
-      '<span class="set-x">×</span>' +
-      '<input class="set-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" data-set="' + s + '" data-k="reps" value="' + escapeHtml(d.reps) + '" placeholder="' + escapeHtml(sug.reps || "–") + '" aria-label="Herhalingen, set ' + s + '">' +
-      '<button class="set-toggle ' + (d.done ? "done" : "") + '" data-set="' + s + '" aria-pressed="' + (d.done ? "true" : "false") + '" aria-label="Set ' + s + (d.done ? " gedaan, tik om ongedaan te maken" : " afvinken") + '">' + (d.done ? "Gedaan ✓" : "Klaar") + '</button>' +
+  let setsHtml = "";
+  if (isCardio) {
+    const sd = setData(day, v.id, 1, false) || { min: "", done: false };
+    setsHtml = '<div class="set-row ' + (sd.done ? "done" : "") + '">' +
+      '<span class="set-num">Cardio 🏃</span>' +
+      '<input class="set-input" id="minInput" style="flex:0 0 90px;width:90px" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="' + escapeHtml(sd.min) + '" placeholder="' + escapeHtml(lastMin(v.id) || "–") + '" aria-label="Minuten">' +
+      '<span class="set-x">min</span>' +
+      '<button class="set-toggle ' + (sd.done ? "done" : "") + '" data-set="1" aria-pressed="' + (sd.done ? "true" : "false") + '" aria-label="Cardio ' + (sd.done ? "gedaan, tik om ongedaan te maken" : "afvinken") + '">' + (sd.done ? "Gedaan ✓" : "Klaar") + '</button>' +
       '</div>';
+  } else {
+    const kgVal = currentKg(ds, v.id), lk = lastKg(v.id);
+    setsHtml = '<div class="kg-row"><label for="kgInput">Gewicht in kg<br>(optioneel)</label>' +
+      '<input class="set-input" id="kgInput" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="' + escapeHtml(kgVal) + '" placeholder="' + escapeHtml(lk || "–") + '" aria-label="Gewicht in kg"></div>';
+    for (let s = 1; s <= v.sets; s++) {
+      const d = setData(day, v.id, s, false) || { done: false };
+      setsHtml += '<div class="set-row ' + (d.done ? "done" : "") + '">' +
+        '<span class="set-num">Set ' + s + ' 🔥 tot falen</span>' +
+        '<button class="set-toggle ' + (d.done ? "done" : "") + '" data-set="' + s + '" aria-pressed="' + (d.done ? "true" : "false") + '" aria-label="Set ' + s + (d.done ? " gedaan, tik om ongedaan te maken" : " afvinken") + '">' + (d.done ? "Gedaan ✓" : "Klaar") + '</button>' +
+        '</div>';
+    }
   }
 
   const last = lastEntry(v.id), best = bestKg(v.id);
   let lastHtml;
   if (last) {
-    const txt = Object.keys(last.sets).map(Number).sort((a, b) => a - b).map(n => fmtSet(last.sets[n])).join(" · ");
+    let txt;
+    if (isCardio) { const m = lastMin(v.id); txt = m ? m + " min" : "gedaan"; }
+    else { const kg = lastKg(v.id), cnt = Object.keys(last.sets).length; txt = (kg ? kg + " kg" : "geen gewicht") + " · " + cnt + " sets"; }
     lastHtml = '<div class="last-box"><span class="last-lbl">Vorige keer · ' + escapeHtml(fmtDate(last.date)) + '</span><span class="last-val">' + escapeHtml(txt) + '</span>' +
-      (best > 0 ? '<span class="last-best">Zwaarste ooit: ' + fmtKg(best) + ' kg</span>' : "") + '</div>';
+      (!isCardio && best > 0 ? '<span class="last-best">Zwaarste ooit: ' + fmtKg(best) + ' kg</span>' : "") + '</div>';
   } else {
     lastHtml = '<div class="last-box empty">Nog geen eerdere log van deze oefening.</div>';
   }
@@ -1296,17 +1603,21 @@ function renderCard() {
     '<div class="card-top"><div class="card-top-left">' +
       '<div class="icon-badge">' + iconSvg(ex.pattern) + '</div>' +
       '<span class="muscle-tag">' + escapeHtml(ex.muscle) + '</span></div>' +
-      '<span class="fail-badge">🔥 alles tot falen</span></div>' +
+      '<span class="fail-badge">' + (isCardio ? "🏃 cooling down" : "🔥 alles tot falen") + '</span></div>' +
     '<h2 class="ex-name">' + escapeHtml(v.name) + '</h2>' +
     '<p class="ex-count">' + (exIndex + 1) + " / " + day.exercises.length + " · " + escapeHtml(day.name) + (v.isAlt ? ' · <span class="alt-note">alternatief</span>' : "") + '</p>' +
     (hasAlts ? '<button class="swap-btn" id="btnSwap">🔁 Wissel oefening</button>' : "") +
     '<div class="sets-reps">' +
-      '<div class="sr-box"><div class="sr-label">Sets</div><div class="sr-value">' + v.sets + '</div></div>' +
-      '<div class="sr-box"><div class="sr-label">Reps</div><div class="sr-value">' + escapeHtml(v.repsLabel) + '</div></div>' +
-      '<div class="sr-box"><div class="sr-label">Rust</div><div class="sr-value">' + (ex.rest > 0 ? fmtClock(ex.rest) : "–") + '</div></div>' +
+      (isCardio
+        ? '<div class="sr-box"><div class="sr-label">Duur</div><div class="sr-value">' + escapeHtml(v.repsLabel) + '</div></div>'
+        : '<div class="sr-box"><div class="sr-label">Sets</div><div class="sr-value">' + v.sets + '</div></div>' +
+          '<div class="sr-box"><div class="sr-label">Reps</div><div class="sr-value">' + escapeHtml(v.repsLabel) + '</div></div>' +
+          '<div class="sr-box"><div class="sr-label">Rust</div><div class="sr-value">' + (ex.rest > 0 ? fmtClock(ex.rest) : "–") + '</div></div>') +
     '</div>' + lastHtml +
-    '<p class="section-label">Sets</p>' +
-    '<p class="fail-note">🔥 Elke set tot spierfalen. De reps zijn een richtlijn: ga door tot je geen nette herhaling meer haalt.</p>' + setsHtml +
+    '<p class="section-label">' + (isCardio ? "Cardio" : "Sets") + '</p>' +
+    (isCardio
+      ? '<p class="fail-note">Rustig tempo om af te koelen. Vul de minuten in en tik op Klaar.</p>'
+      : '<p class="fail-note">🔥 Elke set tot spierfalen. De reps zijn een richtlijn: ga door tot je geen nette herhaling meer haalt.</p>') + setsHtml +
     (v.explain || v.cue ? '<p class="section-label">Uitvoering</p>' : "") +
     (v.explain ? '<p class="explain">' + escapeHtml(v.explain) + '</p>' : "") +
     (v.cue ? '<p class="cue">' + escapeHtml(v.cue) + '</p>' : "") +
@@ -1329,18 +1640,31 @@ function renderCard() {
     renderCard(); renderProgress();
   });
 
-  card.querySelectorAll(".set-input").forEach(inp => {
-    inp.addEventListener("input", () => {
+  const kgInp = $("kgInput");
+  if (kgInp) {
+    kgInp.addEventListener("input", () => {
       clearTimeout(autoAdvanceHandle);
-      const n = parseInt(inp.dataset.set);
-      const s = setData(day, v.id, n, true);
-      s[inp.dataset.k] = inp.value.trim();
-      if (s.done) recordLog(v.id, n, s.kg, s.reps);
+      const d = daySession(day, true);
+      if (!d.kg) d.kg = {};
+      d.kg[v.id] = kgInp.value.trim();
+      applyKg(day, v.id);
       saveSoon();
     });
-    inp.addEventListener("focus", () => { clearTimeout(autoAdvanceHandle); try { inp.select(); } catch (e) {} });
-    inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
-  });
+    kgInp.addEventListener("focus", () => { clearTimeout(autoAdvanceHandle); try { kgInp.select(); } catch (e) {} });
+    kgInp.addEventListener("keydown", e => { if (e.key === "Enter") kgInp.blur(); });
+  }
+  const minInp = $("minInput");
+  if (minInp) {
+    minInp.addEventListener("input", () => {
+      clearTimeout(autoAdvanceHandle);
+      const s = setData(day, v.id, 1, true);
+      s.min = minInp.value.trim();
+      if (s.done) recordLog(v.id, 1, { min: s.min });
+      saveSoon();
+    });
+    minInp.addEventListener("focus", () => { clearTimeout(autoAdvanceHandle); try { minInp.select(); } catch (e) {} });
+    minInp.addEventListener("keydown", e => { if (e.key === "Enter") minInp.blur(); });
+  }
   card.querySelectorAll(".set-toggle").forEach(btn => btn.addEventListener("click", () => toggleSet(day, ex, parseInt(btn.dataset.set))));
 }
 
@@ -1361,7 +1685,6 @@ function topSet(sets) {
   (sets || []).forEach(s => { const k = parseNum(s.kg), r = parseNum(s.reps); if (!best || k > best.k || (k === best.k && r > best.r)) best = { k: k, r: r, kg: s.kg, reps: s.reps }; });
   return best;
 }
-function setsVolume(sets) { let v = 0; (sets || []).forEach(s => { v += parseNum(s.kg) * parseNum(s.reps); }); return v; }
 function signed(n, unit) { return (n > 0 ? "+" : "−") + fmtKg(Math.abs(n)) + (unit ? " " + unit : ""); }
 
 function histBodyHtml(h) {
@@ -1372,24 +1695,19 @@ function histBodyHtml(h) {
   for (let i = earlier.length - 1; i >= 0; i--) if (earlier[i].dayKey === h.dayKey) { prevDay = earlier[i]; break; }
 
   const mins = h.startedAt && h.endedAt ? Math.max(1, Math.round((h.endedAt - h.startedAt) / 60000)) : null;
-  let reps = 0; (h.exercises || []).forEach(e => (e.sets || []).forEach(s => { reps += parseNum(s.reps); }));
+  let cardio = h.cardioMin;
+  if (cardio == null) { cardio = 0; (h.exercises || []).forEach(e => { if (e.cardio) (e.sets || []).forEach(s => { cardio += parseNum(s.min); }); }); }
 
   let html = '<div class="mini-grid">' +
     '<div class="mini-box"><div class="mini-val">' + (mins ? mins + "m" : "–") + '</div><div class="mini-lbl">duur</div></div>' +
-    '<div class="mini-box"><div class="mini-val">' + fmtNum(h.volume || 0) + '</div><div class="mini-lbl">kg volume</div></div>' +
     '<div class="mini-box"><div class="mini-val">' + h.setsDone + "/" + h.setsTotal + '</div><div class="mini-lbl">sets</div></div>' +
-    '<div class="mini-box"><div class="mini-val">' + fmtNum(reps) + '</div><div class="mini-lbl">reps</div></div></div>';
+    '<div class="mini-box"><div class="mini-val">' + fmtNum(cardio) + '</div><div class="mini-lbl">min cardio</div></div>' +
+    '<div class="mini-box"><div class="mini-val">' + (h.exercises || []).length + '</div><div class="mini-lbl">oefeningen</div></div></div>';
 
   if (h.startedAt && h.endedAt) html += '<p class="hist-line">' + fmtTime(h.startedAt) + " – " + fmtTime(h.endedAt) + '</p>';
 
-  if (prevDay) {
-    const dv = (h.volume || 0) - (prevDay.volume || 0);
-    const pct = prevDay.volume > 0 ? Math.round((dv / prevDay.volume) * 100) : null;
-    html += '<p class="hist-line">T.o.v. ' + escapeHtml(fmtDate(prevDay.date)) + ': volume <strong>' + (dv === 0 ? "gelijk" : signed(dv, "kg") + (pct !== null ? " (" + (pct > 0 ? "+" : "") + pct + "%)" : "")) +
-      '</strong>, sets ' + prevDay.setsDone + " → " + h.setsDone + '</p>';
-  } else {
-    html += '<p class="hist-line">Eerste gelogde keer voor deze dag.</p>';
-  }
+  if (prevDay) html += '<p class="hist-line">T.o.v. ' + escapeHtml(fmtDate(prevDay.date)) + ': sets <strong>' + prevDay.setsDone + " → " + h.setsDone + '</strong></p>';
+  else html += '<p class="hist-line">Eerste gelogde keer voor deze dag.</p>';
   if (h.skipped && h.skipped.length) html += '<p class="hist-line">Overgeslagen: ' + escapeHtml(h.skipped.join(", ")) + '</p>';
 
   (h.exercises || []).forEach(e => {
@@ -1402,20 +1720,24 @@ function histBodyHtml(h) {
       if (!prevEx) prevEx = { ex: m, date: earlier[i].date };
       const t = topSet(m.sets); if (t && t.k > bestBefore) bestBefore = t.k;
     }
-    let tags = "";
-    if (top && seenBefore && top.k > 0 && top.k > bestBefore) tags += '<span class="tag pr">PR</span>';
-    if (!prevEx) tags += '<span class="tag">nieuw</span>';
-    else if (top) {
-      const pt = topSet(prevEx.ex.sets);
-      const dk = top.k - pt.k, dr = top.r - pt.r;
-      if (dk !== 0) tags += '<span class="tag ' + (dk > 0 ? "up" : "down") + '">' + (dk > 0 ? "▲ " : "▼ ") + signed(dk, "kg") + '</span>';
-      else if (dr !== 0) tags += '<span class="tag ' + (dr > 0 ? "up" : "down") + '">' + (dr > 0 ? "▲ " : "▼ ") + signed(dr, dr === 1 || dr === -1 ? "rep" : "reps") + '</span>';
-      else tags += '<span class="tag">= gelijk</span>';
+    let tags = "", sub2 = "";
+    if (!e.cardio) {
+      if (top && seenBefore && top.k > 0 && top.k > bestBefore) tags += '<span class="tag pr">PR</span>';
+      if (!prevEx) tags += '<span class="tag">nieuw</span>';
+      else if (top) {
+        const pt = topSet(prevEx.ex.sets) || { k: 0 };
+        const dk = top.k - pt.k;
+        if (dk !== 0) tags += '<span class="tag ' + (dk > 0 ? "up" : "down") + '">' + (dk > 0 ? "▲ " : "▼ ") + signed(dk, "kg") + '</span>';
+        else tags += '<span class="tag">= gelijk</span>';
+      }
+      const pt2 = prevEx ? topSet(prevEx.ex.sets) : null;
+      sub2 = [top && top.k ? "gewicht " + fmtKg(top.k) + " kg" : "",
+        prevEx ? "vorige keer (" + fmtDate(prevEx.date) + "): " + (pt2 && pt2.k ? fmtKg(pt2.k) + " kg" : "geen kg") : ""].filter(Boolean).join(" · ");
+    } else {
+      const pm = prevEx && prevEx.ex.sets && prevEx.ex.sets[0] ? prevEx.ex.sets[0].min : "";
+      sub2 = prevEx ? "vorige keer (" + fmtDate(prevEx.date) + "): " + (pm ? pm + " min" : "gedaan") : "";
     }
-    const vol = setsVolume(e.sets);
     const sub1 = [e.muscle, e.target ? "doel " + e.target : ""].filter(Boolean).join(" · ");
-    const sub2 = [vol > 0 ? "Volume " + fmtNum(vol) + " kg" : "", top ? "topset " + fmtSet(top) : "",
-      prevEx ? "vorige keer (" + fmtDate(prevEx.date) + "): " + prevEx.ex.sets.map(fmtSet).join(" · ") : ""].filter(Boolean).join(" · ");
     html += '<div class="hist-ex"><div class="hist-ex-head"><strong>' + escapeHtml(e.name) + '</strong>' + tags + '</div>' +
       (sub1 ? '<div class="hist-ex-sub">' + escapeHtml(sub1) + '</div>' : "") +
       '<div class="set-chips">' + (e.sets || []).map((s, i) => '<span class="set-chip"><i>' + (i + 1) + '</i>' + escapeHtml(fmtSet(s)) + '</span>').join("") + '</div>' +
@@ -1446,7 +1768,7 @@ function renderHistory() {
     const mins = h.startedAt && h.endedAt ? Math.max(1, Math.round((h.endedAt - h.startedAt) / 60000)) : null;
     return '<details class="hist-item" data-hid="' + escapeHtml(h.id) + '"><summary>' +
       '<div><div class="hist-date">' + escapeHtml(fmtDate(h.date)) + '</div><div class="hist-name">' + escapeHtml(h.dayName) + '</div></div>' +
-      '<div class="hist-meta">' + h.setsDone + "/" + h.setsTotal + " sets<br>" + fmtNum(h.volume || 0) + " kg" + (mins ? " · " + mins + " min" : "") + '</div>' +
+      '<div class="hist-meta">' + h.setsDone + "/" + h.setsTotal + " sets" + (h.volume > 0 ? "<br>" + fmtNum(h.volume) + " kg" : "") + (mins ? "<br>" + mins + " min" : "") + '</div>' +
       '</summary><div class="hist-body"></div></details>';
   }).join("");
 
@@ -1529,6 +1851,7 @@ function findEx(exId) {
 }
 function exMeta(ex) {
   const n = (ex.alternates || []).length;
+  if (ex.cardio) return ex.repsLabel + " · cardio" + (n ? " · " + n + " alt." : "");
   return ex.sets + " × " + ex.repsLabel + " · " + (ex.rest > 0 ? fmtClock(ex.rest) + " rust" : "geen rust") + " · 🔥" + (n ? " · " + n + " alt." : "");
 }
 function scrollToRow(id) {
@@ -1544,9 +1867,10 @@ function exFormHtml(ex) {
     '<input class="settings-input" data-field="name" data-exid="' + id + '" value="' + escapeHtml(ex.name) + '">' +
     '<div class="grid-3">' +
       '<div><label class="field-label">Sets</label><input class="settings-input" type="number" inputmode="numeric" min="1" data-field="sets" data-exid="' + id + '" value="' + ex.sets + '"></div>' +
-      '<div><label class="field-label">Reps (richtlijn)</label><input class="settings-input" data-field="repsLabel" data-exid="' + id + '" value="' + escapeHtml(ex.repsLabel) + '"></div>' +
+      '<div><label class="field-label">Reps / duur</label><input class="settings-input" data-field="repsLabel" data-exid="' + id + '" value="' + escapeHtml(ex.repsLabel) + '"></div>' +
       '<div><label class="field-label">Rust (s)</label><input class="settings-input" type="number" inputmode="numeric" min="0" step="5" data-field="rest" data-exid="' + id + '" value="' + ex.rest + '"></div>' +
     '</div>' +
+    '<label class="settings-checkbox"><input type="checkbox" data-field="cardio" data-exid="' + id + '"' + (ex.cardio ? " checked" : "") + '><span>Cardio-oefening<small>Minuten invullen in plaats van gewicht, geen sets tot falen.</small></span></label>' +
     '<p class="hint">Elke set is tot spierfalen, de reps zijn een richtlijn.</p>' +
 
     '<details class="sub" data-sub="more"' + (openMore ? " open" : "") + '><summary>Spiergroep, icoon en uitleg</summary><div class="sub-body">' +
@@ -1619,10 +1943,15 @@ function notifTabHtml() {
         '<div><label class="field-label">Willekeurig tot (optioneel)</label><input class="settings-input" type="time" data-nf="until" value="' + escapeHtml(nt.until) + '"></div>' +
       '</div>' +
       '<label class="field-label">Inhoud</label>' +
-      '<select class="settings-select" data-nf="kind"><option value="text"' + (nt.kind === "text" ? " selected" : "") + '>Vaste tekst</option><option value="quote"' + (nt.kind === "quote" ? " selected" : "") + '>Willekeurige motiverende quote (' + QUOTES.length + ')</option></select>' +
-      (nt.kind === "text"
-        ? '<textarea class="settings-textarea" data-nf="text" placeholder="Tekst van de melding" aria-label="Tekst">' + escapeHtml(nt.text) + '</textarea>'
-        : '<p class="hint">Bij elke melding wordt een andere quote uit de lijst gekozen.</p>') +
+      '<select class="settings-select" data-nf="kind"><option value="pool"' + (nt.kind === "pool" ? " selected" : "") + '>Willekeurig uit een lijst</option><option value="text"' + (nt.kind === "text" ? " selected" : "") + '>Vaste tekst</option></select>' +
+      (nt.kind === "pool"
+        ? '<select class="settings-select" data-nf="pool">' + Object.keys(POOLS).map(k => '<option value="' + k + '"' + (nt.pool === k ? " selected" : "") + '>' + escapeHtml(POOL_LABELS[k] + " (" + POOLS[k].length + ")") + '</option>').join("") + '</select>' +
+          '<label class="settings-checkbox"><input type="checkbox" data-nf="preview"' + (nt.preview ? " checked" : "") + '><span>Workout-preview eronder<small>Eerstvolgende dag in de rotatie, aantal oefeningen en duur.</small></span></label>'
+        : '<textarea class="settings-textarea" data-nf="text" placeholder="Tekst van de melding" aria-label="Tekst">' + escapeHtml(nt.text) + '</textarea>') +
+      '<div class="grid-2">' +
+        '<div><label class="field-label">Prioriteit</label><select class="settings-select" data-nf="prio">' + [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (nt.prio === n ? " selected" : "") + '>' + n + (n === 3 ? " (normaal)" : n === 5 ? " (dringend)" : "") + '</option>').join("") + '</select></div>' +
+        '<div><label class="field-label">Emoji-tags</label><input class="settings-input" data-nf="tags" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="skull,warning" value="' + escapeHtml(nt.tags) + '"></div>' +
+      '</div>' +
       '<button class="link-btn danger" style="margin-top:4px" data-action="delete-notif">Melding verwijderen</button>' +
     '</div>').join("");
 
@@ -1633,7 +1962,7 @@ function notifTabHtml() {
       '<p class="hint"><strong>Instellen:</strong> installeer de app <em>ntfy</em> uit de App Store, tik op +, kies als server <em>ntfy.sh</em>, abonneer op bovenstaand topic en sta meldingen toe. Het topic werkt als wachtwoord: deel het met niemand. Druk daarna op Testmelding.</p>' +
       '<div class="btn-row" style="margin-top:12px"><button class="back-btn" id="btnNtfyTest">Testmelding</button><button class="back-btn" id="btnNtfyPlan">Nu inplannen</button></div>' +
       '<p class="status-line" id="notifStatus">' + escapeHtml(p.notifStatus || "") + '</p>' +
-      '<p class="hint">Meldingen worden maximaal 3 dagen vooruit ingepland, telkens als je de app opent. Open de app dus minstens om de paar dagen. Wijzig je een tijd of verwijder je een melding, dan blijven al ingeplande meldingen nog maximaal 3 dagen staan.</p>' +
+      '<p class="hint">Meldingen worden maximaal 3 dagen vooruit ingepland, telkens als je de app opent. Open de app dus minstens om de paar dagen. Wijzig je een tijd of verwijder je een melding, dan blijven al ingeplande meldingen nog maximaal 3 dagen staan. De workout-preview in de ochtendmelding is de eerstvolgende dag in de rotatie op het moment van inplannen.</p>' +
     '</div>' +
     '<div class="list-label">Meldingen (' + p.notifs.length + ') <span>elke dag</span></div>' +
     cards +
@@ -1697,7 +2026,7 @@ function renderSettings() {
     });
     $("btnNtfyTest").addEventListener("click", async () => {
       if (!store.prefs.ntfyTopic) { toast("Vul eerst een topic in"); return; }
-      try { await ntfyPublish("Testmelding 💪", "Het werkt. Je trainingsmeldingen komen hier binnen.", 0); toast("Testmelding verstuurd"); }
+      try { await ntfyPublish("test", "it works. your messages show up here. try not to cry.", 0, { prio: 3, tags: "white_check_mark" }); toast("Testmelding verstuurd"); }
       catch (e) { toast("Versturen mislukt: " + ((e && e.message) || "geen verbinding")); }
     });
     $("btnNtfyPlan").addEventListener("click", async () => {
@@ -1712,7 +2041,9 @@ function renderSettings() {
         const f = inp.dataset.nf;
         const evt = (inp.type === "checkbox" || inp.tagName === "SELECT" || inp.type === "time") ? "change" : "input";
         inp.addEventListener(evt, () => {
-          nt[f] = inp.type === "checkbox" ? inp.checked : inp.value;
+          if (inp.type === "checkbox") nt[f] = inp.checked;
+          else if (f === "prio") nt.prio = parseInt(inp.value) || 3;
+          else nt[f] = inp.value;
           if (f === "kind") { save(); renderSettings(); } else saveSoon();
         });
       });
@@ -1723,12 +2054,13 @@ function renderSettings() {
       });
     });
     $("btnAddNotif").addEventListener("click", () => {
-      store.prefs.notifs.push(normalizeNotif({ id: genId(), on: true, title: "Nieuwe melding", time: "12:00", until: "", kind: "text", text: "" }));
+      store.prefs.notifs.push(normalizeNotif({ id: genId(), on: true, title: "new", time: "12:00", until: "", kind: "pool", pool: "checkin", text: "", prio: 3, tags: "", preview: false }));
       save(); renderSettings();
     });
     $("btnResetNotifs").addEventListener("click", () => {
       if (!confirm("Standaardmeldingen herstellen? Je eigen meldingen worden vervangen.")) return;
       store.prefs.notifs = defaultNotifs().map(normalizeNotif);
+      store.notifSent = {};
       save(); renderSettings();
       toast("Standaardmeldingen hersteld");
     });
@@ -1805,7 +2137,7 @@ function renderSettings() {
 
   $("btnAddEx").addEventListener("click", () => {
     const id = genId();
-    day.exercises.push({ id: id, name: "Nieuwe oefening", muscle: "", pattern: "press", sets: 3, repsLabel: "10-12", fail: true, rest: 100, explain: "", cue: "", alternates: [] });
+    day.exercises.push({ id: id, name: "Nieuwe oefening", muscle: "", pattern: "press", cardio: false, sets: 3, repsLabel: "10-12", fail: true, rest: 75, explain: "", cue: "", alternates: [] });
     openExId = id; openMore = false; openAlts = false;
     save(); renderSettings(); scrollToRow(id);
   });
@@ -1822,6 +2154,7 @@ function renderSettings() {
       const field = input.dataset.field;
       if (field === "sets") { ex.sets = Math.max(1, parseInt(input.value) || 1); input.value = ex.sets; }
       else if (field === "rest") { ex.rest = Math.max(0, parseInt(input.value) || 0); input.value = ex.rest; }
+      else if (field === "cardio") { ex.cardio = input.checked; }
       else ex[field] = input.value;
       const row = input.closest(".ex-row");
       if (row) {
