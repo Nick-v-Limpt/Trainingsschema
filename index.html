@@ -382,7 +382,7 @@ function iconSvg(pattern) {
 
 /* Verhoog SCHEMA_REV elke keer dat DEFAULT_DATA verandert: dan laadt de app het nieuwe schema
    in plaats van het schema dat nog in de browser is opgeslagen. Logs en geschiedenis blijven bewaard. */
-const SCHEMA_REV = 5;
+const SCHEMA_REV = 6;
 
 /* Helpers om het schema compact te schrijven.
    E = oefening, A = alternatief, C = cardio. Alle sets zijn tot spierfalen, de reps zijn een richtlijn. */
@@ -397,7 +397,7 @@ const CARDIO_ALTS = {
 
 const DEFAULT_DATA = [
   /* ---------------- DAG 1: Chest & Arms ---------------- */
-  { key: "w1", name: "Chest & Arms", focus: "Borst 1e keer + armen 1e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+  { key: "w1", name: "Chest & Arms", focus: "Borst 1e keer + armen 1e keer. 9 oefeningen + cardio (10 in totaal), elke set tot falen.", exercises: [
     E("w1e1","Smith Machine Bench Press","Chest — Pectoralis major","press","6-8",100,
       "Zelfde drukbeweging als een gewone bench press, maar de stang loopt vast in een geleide baan. Handiger in een drukke gym omdat je geen spotter nodig hebt.",
       "Schouderbladen naar elkaar getrokken, stang gecontroleerd laten zakken tot net boven je borst.",
@@ -406,10 +406,6 @@ const DEFAULT_DATA = [
       "Zet de bank schuin (30-45°) onder de smith machine. De nadruk verschuift naar het bovenste deel van je borst.",
       "Stang gecontroleerd naar je bovenborst laten zakken, schouderbladen naar elkaar.",
       [A("Incline Machine Chest Press","Dezelfde schuine drukbeweging in een gefixeerde machine.","Rug en hoofd tegen de rugleuning, handvatten naar voren drukken.")]),
-    E("w1e3","Incline Dumbbell Press","Chest — bovenste borstspier","press","8-10",100,
-      "Zelfde hoek als de smith machine, maar met dumbbells. Je armen werken los van elkaar, dus je corrigeert links-rechts verschillen.",
-      "Lichte boog, bovenaan de dumbbells niet tegen elkaar laten klappen.",
-      [A("Flat Dumbbell Press","Dumbbells op een platte bank, meer nadruk op het midden van je borst.","Ellebogen iets schuin naar buiten, laat zakken tot een diepe rek.")]),
     E("w1e4","Cable Fly (mid height)","Chest — Pectoralis major","fly","12-15",75,
       "Je staat tussen twee kabelmachines en trekt de handvatten in een boog voor je lichaam samen. Isoleert je borst zonder hulp van je triceps.",
       "Lichte buiging in de ellebogen, beweging komt uit je borst.",
@@ -422,10 +418,6 @@ const DEFAULT_DATA = [
       "Bij de kabelmachine duw je een touw-handvat vanaf borsthoogte naar beneden en spreid je de uiteinden onderaan.",
       "Ellebogen blijven op dezelfde plek, alleen je onderarm beweegt.",
       [A("V-Bar Pushdown","Zelfde beweging met een vaste V-vormige stang in plaats van een touw.","Ellebogen naast je lichaam, stang volledig naar beneden duwen.")]),
-    E("w1e7","Reverse-Grip Cable Pushdown","Triceps — mediale kop","extension","10-12",75,
-      "Pushdown met een ondergrip (handpalmen omhoog) aan een rechte stang. Verschuift de belasting naar de mediale kop van je triceps, anders dan de rope pushdown.",
-      "Ellebogen tegen je zij, polsen recht, onderaan volledig strekken.",
-      [A("Single-Arm Reverse Pushdown","Zelfde ondergrip met één arm tegelijk, zodat je links en rechts apart tot falen gaat.","Elleboog blijft vast, alleen je onderarm beweegt.","10-12 p/arm")]),
     E("w1e8","Overhead Cable Tricep Extension","Triceps — lange kop","extension","10-12",75,
       "Met je rug naar de kabelmachine strek je een touw-handvat van achter je hoofd naar boven. Richt zich op de lange kop van je triceps.",
       "Ellebogen wijzen naar voren en blijven naast je hoofd.",
@@ -434,15 +426,19 @@ const DEFAULT_DATA = [
       "Staand curl je een stang vanaf gestrekte armen omhoog naar je schouders. De basisoefening voor bicepskracht.",
       "Ellebogen dicht tegen je lichaam, geen zwaai met je heupen.",
       [A("EZ-Bar Curl","Zelfde beweging met een gebogen stang, vriendelijker voor je polsen.","Zelfde uitvoering als de barbell curl.")]),
+    E("w1e12","Cable Bicep Curl","Biceps brachii","curl","10-12",75,
+      "Aan een lage kabel met een rechte stang curl je het gewicht omhoog naar je schouders. Constante spanning op je biceps, ook bovenin.",
+      "Ellebogen dicht tegen je lichaam, geen zwaai met je romp.",
+      [A("Single-Arm Cable Curl","Zelfde beweging met één arm tegelijk, zodat je links en rechts apart tot falen gaat.","Elleboog blijft vast naast je lichaam.","10-12 p/arm")]),
     E("w1e10","Incline Dumbbell Curl","Biceps brachii — lange kop","curl","10-12",75,
       "Op een schuine bank hangen je armen recht naar beneden vanuit je schouders. Je biceps start uitgerekt, dus de lange kop werkt extra.",
       "Ellebogen blijven naast je lichaam, niet naar voren bewegen tijdens het curlen.",
-      [A("Cable Curl","Zelfde curl-beweging aan een kabelmachine, met constante spanning.","Ellebogen dicht bij je lichaam, rustig omhoog en omlaag.")]),
+      [A("Seated Dumbbell Curl","Zelfde curl-beweging zittend op een rechte bank.","Ellebogen naast je lichaam, rustig omhoog en omlaag.")]),
     C("w1e11","Stairmaster","Cooling down op de stairmaster. Rustig tempo waarbij je kunt blijven doorgaan, 10 tot 12 minuten.","Rechtop blijven, niet leunen op de leuning.", CARDIO_ALTS.stairs)
   ]},
 
   /* ---------------- DAG 2: Back & Abs ---------------- */
-  { key: "w2", name: "Back & Abs", focus: "Rug 1e keer + buik 1e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+  { key: "w2", name: "Back & Abs", focus: "Rug 1e keer + buik 1e keer. 9 oefeningen + cardio (10 in totaal), elke set tot falen.", exercises: [
     E("w2e1","Pull-up","Back — Latissimus dorsi","pull","6-10",100,
       "Hangend aan een stang trek je jezelf op tot je kin boven de stang komt. Traint je lats, de brede rugspier die je rug een V-vorm geeft.",
       "Volledig uithangen onderaan, trek je ellebogen naar je heupen, geen zwaai.",
@@ -459,10 +455,6 @@ const DEFAULT_DATA = [
       "Met knie en hand op een bank steunend trek je een dumbbell met de andere arm omhoog naar je heup. Handig om links-rechts verschillen weg te werken.",
       "Elleboog langs je lichaam omhoog trekken, romp blijft vlak.",
       [A("Single-Arm Cable Row","Zelfde beweging aan de kabel, met constante spanning.","Romp stil, trek je elleboog langs je zij naar achteren.","10-12 p/arm")]),
-    E("w2e5","Machine High Row","Back — bovenrug & mid-traps","pull","10-12",100,
-      "In een plate-loaded of Hammer-achtige machine trek je twee handvatten naar je lichaam vanaf een hogere positie. Traint de bovenrug zonder dat je zelf hoeft te balanceren.",
-      "Borst tegen het kussen, ellebogen naar achteren, even knijpen aan het eind.",
-      [A("Wide-Grip Cable Row","Zittend roeien met een brede stang, meer nadruk op de bovenrug.","Ellebogen hoog en wijd, stang naar je bovenbuik trekken.")]),
     E("w2e6","Straight-Arm Pulldown","Back — Lats, finisher","pull","12-15",75,
       "Met gestrekte armen duw je een kabelstang van boven naar beneden. Isoleert je lats zonder hulp van je armen.",
       "Armen blijven vrijwel gestrekt, beweging komt uit je schouders.",
@@ -471,10 +463,10 @@ const DEFAULT_DATA = [
       "Zittend tegen het kussen duw je de armsteunen naar achteren. Traint de achterkant van je schouder, belangrijk voor houding en brede schouders.",
       "Lichte buiging in de ellebogen, armen naar achteren openen.",
       [A("Face Pulls","Bij een kabelmachine op ooghoogte trek je een touw naar je gezicht.","Ellebogen hoog houden, eindig met je handen naast je oren.","15")]),
-    E("w2e8","Cable Crunch","Abs — Rectus abdominis","curl","10-15",75,
-      "Knielend onder een kabelmachine met een touw bij je hoofd rol je je romp op richting je heupen. Je kunt het gewicht opbouwen, daarom de beste progressieve buikoefening.",
-      "Rond je rug en trek je ribben naar je bekken, heupen blijven stil, niet met je armen trekken.",
-      [A("Machine Crunch","Zelfde beweging in een buikmachine, als de kabelmachine bezet is.","Rustig oprollen, onderaan even knijpen.")]),
+    E("w2e12","Hanging Leg Raise","Abs — onderbuik & heupbuigers","raise","10-15",75,
+      "Hangend aan een stang til je je benen (gestrekt of gebogen) op tot ongeveer heuphoogte. Traint de onderste buikspieren.",
+      "Geen zwaai, rol je bekken licht op bovenaan, benen gecontroleerd laten zakken.",
+      [A("Hanging Knee Raise","Zelfde beweging met gebogen knieën, lichter.","Knieën richting je borst, geen zwaai.","10-15")]),
     E("w2e9","Decline Weighted Sit-up","Abs — Rectus abdominis","curl","10-15",75,
       "Sit-up op een schuine bank met een schijf op je borst. Door het gewicht kun je blijven opbouwen en tot falen gaan.",
       "Rol rustig omhoog, niet rukken aan je nek, schijf blijft tegen je borst.",
@@ -487,7 +479,7 @@ const DEFAULT_DATA = [
   ]},
 
   /* ---------------- DAG 3: Legs & Abs ---------------- */
-  { key: "w3", name: "Legs & Abs", focus: "Enige beendag: alleen machines, plus buik. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+  { key: "w3", name: "Legs & Abs", focus: "Enige beendag: alleen machines, plus buik. 9 oefeningen + cardio (10 in totaal), elke set tot falen.", exercises: [
     E("w3e1","Hack Squat","Legs — Quadriceps & Glutes","squat","6-8",100,
       "Squat-patroon in een machine met een vaste, schuine baan. Geen vrij rek nodig en minder balans vereist.",
       "Rug plat tegen de rugleuning, door de knieën zakken tot een hoek van ongeveer 90 graden.",
@@ -496,6 +488,10 @@ const DEFAULT_DATA = [
       "Zittend in een schuine machine duw je een platform met je voeten weg. Ondersteunt je rug, dus je kunt vaak zwaarder trainen.",
       "Knieën niet volledig doorstrekken bovenaan.",
       [A("Single-Leg Leg Press","Zelfde beweging met één been tegelijk om verschillen weg te werken.","Heup blijft tegen de zitting, rustig tempo.","10-12 p/been")]),
+    E("w3e12","Leg Press Calf Raise","Legs — Kuiten","raise","15-20",75,
+      "Op dezelfde leg press-machine plaats je alleen je voorvoeten onderaan het platform en duw je omhoog op je tenen. Je gebruikt dus hetzelfde apparaat als de leg press.",
+      "Alleen je enkels bewegen, knieën bijna gestrekt maar niet op slot, volledige rek onderaan.",
+      [A("Single-Leg Calf Raise","Kuitheffen op één been op een verhoging.","Volledige rek onderaan, rustig tempo.","15-20 p/been")]),
     E("w3e3","Leg Extension","Legs — Quadriceps","extension","12-15",75,
       "Zittend in de machine strek je je onderbenen omhoog tegen weerstand. Isoleert je quadriceps, ideaal om ze na de leg press helemaal leeg te maken.",
       "Bovenaan een seconde knijpen, gecontroleerd laten zakken, heupen blijven op de zitting.",
@@ -504,22 +500,14 @@ const DEFAULT_DATA = [
       "Liggend buig je je onderbenen omhoog richting je billen tegen weerstand. Isoleert je hamstrings.",
       "Heupen op de bank houden, niet omhoog duwen.",
       [A("Single-Leg Lying Curl","Zelfde beweging met één been tegelijk.","Heupen vast, rustig laten zakken.","10-12 p/been")]),
-    E("w3e5","Seated Leg Curl","Legs — Hamstrings","curl","10-12",75,
-      "Zelfde spier zittend, waardoor je hamstrings in een uitgerekte positie starten en de hoek van weerstand anders is.",
-      "Rug tegen de rugleuning, onderbenen naar beneden trekken.",
-      [A("Single-Leg Seated Curl","Zelfde beweging met één been tegelijk.","Rustig tempo, volledig strekken.","10-12 p/been")]),
+    E("w3e13","Hip Adductor Machine","Legs — Adductoren (binnenkant bovenbeen)","fly","12-15",75,
+      "Zittend in een machine breng je je knieën tegen weerstand naar elkaar toe. Traint de binnenkant van je bovenbeen, het tegenovergestelde van de abductor machine.",
+      "Rug tegen de rugleuning, gecontroleerd samenbrengen en langzaam terug laten gaan.",
+      [A("Cable Hip Adduction","Staand met een enkelband aan de kabelmachine beweeg je één been naar binnen.","Romp stil houden, beweeg alleen vanuit je heup.","12-15 p/been")]),
     E("w3e6","Hip Abductor Machine","Legs — Heupabductoren (glute medius)","fly","12-15",75,
       "Zittend in een machine duw je je knieën tegen weerstand naar buiten. Traint de glute medius, die zorgt voor stabiliteit in je heup en knie.",
       "Rug tegen de rugleuning, beweeg gecontroleerd naar buiten en laat langzaam terugzakken.",
       [A("Cable Hip Abduction","Staand met een enkelband aan de kabelmachine beweeg je één been zijwaarts.","Romp stil houden, beweeg alleen vanuit je heup.","12-15 p/been")]),
-    E("w3e7","Standing Calf Raise","Legs — Kuiten (gastrocnemius)","raise","15-20",75,
-      "Staand kom je zo hoog mogelijk op je tenen tegen weerstand in.",
-      "Volledig laten zakken voor een rek, volledig omhoog op je tenen.",
-      [A("Leg Press Calf Raise","Kuitheffen op de leg press, handig als de standing machine bezet is.","Alleen je enkels bewegen, volledige rek onderaan.")]),
-    E("w3e8","Seated Calf Raise","Legs — Kuiten (soleus)","raise","15-20",75,
-      "Zittend met het gewicht op je knieën. Door de gebogen knie werkt vooral de soleus, een andere kuitspier dan bij het staande kuitheffen.",
-      "Hakken zo diep mogelijk laten zakken, bovenaan even vasthouden.",
-      [A("Single-Leg Calf Raise","Kuitheffen op één been op een verhoging.","Volledige rek onderaan, rustig tempo.","15-20 p/been")]),
     E("w3e9","Reverse Crunch","Abs — onderbuik","curl","10-15",75,
       "Liggend breng je je knieën richting je borst en til je je bekken licht van de grond. Traint het onderste deel van je buik zonder dat je hoeft te hangen.",
       "Rol je bekken op, geen zwaai met je benen, onderaan gecontroleerd terug.",
@@ -532,7 +520,7 @@ const DEFAULT_DATA = [
   ]},
 
   /* ---------------- DAG 4: Chest, Back & Delts ---------------- */
-  { key: "w4", name: "Chest, Back & Delts", focus: "Borst + rug 2e keer, lichte delts, 1 biceps en 1 triceps. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+  { key: "w4", name: "Chest, Back & Delts", focus: "Borst + rug 2e keer, lichte delts + traps, 1 biceps en 1 triceps. 9 oefeningen + cardio (10 in totaal), elke set tot falen.", exercises: [
     E("w4e1","Incline Machine Chest Press","Chest — bovenste borst, 2e keer","press","8-10",100,
       "Schuine drukbeweging in een gefixeerde machine, zelfde patroon als de incline smith press van dag 1.",
       "Rug en hoofd tegen de rugleuning, handvatten naar voren drukken.",
@@ -541,10 +529,6 @@ const DEFAULT_DATA = [
       "Zittend breng je twee armsteunen voor je lichaam samen in een boogbeweging.",
       "Lichte buiging in de ellebogen, beweging blijft in je borst.",
       [A("Cable Fly","Zelfde beweging met vrije kabels in plaats van een vaste machine.","Handvatten in een boog voor je lichaam samenbrengen.")]),
-    E("w4e3","Push-up","Chest — finisher, 2e keer","press","max reps",75,
-      "Gewone push-up op lichaamsgewicht, tweede push-up moment van de week. Ga door tot je geen nette herhaling meer haalt.",
-      "Lichaam in één lijn van hoofd tot hak, borst tot vlak boven de grond.",
-      [A("Incline Push-up","Handen op een bank of stang, waardoor de oefening lichter wordt.","Lichaam in één lijn, borst naar de bank brengen.","max reps")]),
     E("w4e4","Pull-up","Back — Lats, 2e keer","pull","6-10",100,
       "Gewone pull-up zonder ondersteuning, tweede pull-up moment van de week. Ga door tot je geen nette herhaling meer haalt.",
       "Volledig uithangen onderaan, kin boven de stang.",
@@ -553,10 +537,6 @@ const DEFAULT_DATA = [
       "Liggend met je borst tegen een schuine steun trek je een stang of handvatten naar je lichaam, zonder momentum uit je onderrug.",
       "Ellebogen naar achteren, schouderbladen samenknijpen.",
       [A("Seated Cable Row","Zelfde spieren zittend zonder borstondersteuning.","Romp stil houden, handvat naar je buik trekken.")]),
-    E("w4e6","Cable Pullover","Back — Lats, 2e keer","pull","12-15",75,
-      "Staand met de kabel hoog trek je een stang of touw met bijna gestrekte armen in een boog naar je heupen. Lange rek op je lats.",
-      "Ellebogen licht gebogen, boog van boven je hoofd naar je heupen.",
-      [A("Straight-Arm Pulldown","Zelfde beweging met een rechte stang vanaf borsthoogte.","Armen vrijwel gestrekt, beweging uit je schouders.")]),
     E("w4e7","Dumbbell Lateral Raise","Shoulders — zijkant deltaspier","fly","12-15",75,
       "Je tilt twee dumbbells zijwaarts tot schouderhoogte. Isoleert de zijkant van je schouder voor brede schouders.",
       "Lichte buiging in de ellebogen, til tot schouderhoogte.",
@@ -565,6 +545,10 @@ const DEFAULT_DATA = [
       "Bij een kabelmachine op ooghoogte trek je een touw naar je gezicht, handen bewegen uit elkaar. Traint de achterkant van je schouder.",
       "Ellebogen hoog houden, eindig met je handen naast je oren.",
       [A("Reverse Pec Deck Fly","Zelfde spier in een machine, je duwt de armsteunen naar achteren.","Lichte buiging in de ellebogen, armen naar achteren openen.","12-15")]),
+    E("w4e12","Dumbbell Shrug","Traps — bovenste trapezius","raise","12-15",75,
+      "Met een dumbbell in elke hand trek je je schouders recht omhoog richting je oren. Traint de bovenkant van je nek- en schouderspier.",
+      "Schouders recht omhoog, niet rollen, bovenaan een seconde vasthouden.",
+      [A("Smith Machine Shrug","Zelfde beweging met een stang in de smith machine.","Armen gestrekt, alleen je schouders bewegen.")]),
     E("w4e9","Cable Curl","Biceps brachii","curl","10-12",75,
       "Aan een lage kabel met een rechte stang of EZ-stang curl je het gewicht omhoog naar je schouders. Constante spanning, ook bovenin.",
       "Ellebogen dicht tegen je lichaam, geen zwaai met je romp.",
@@ -577,7 +561,7 @@ const DEFAULT_DATA = [
   ]},
 
   /* ---------------- DAG 5: Shoulders, Arms & Abs ---------------- */
-  { key: "w5", name: "Shoulders, Arms & Abs", focus: "Schouders (zwaar) + armen 2e keer + buik 3e keer. 10 oefeningen, elke set tot falen, daarna cardio.", exercises: [
+  { key: "w5", name: "Shoulders, Arms & Abs", focus: "Schouders (zwaar) + armen 2e keer + buik 3e keer. 9 oefeningen + cardio (10 in totaal), elke set tot falen.", exercises: [
     E("w5e1","Seated Dumbbell Shoulder Press","Shoulders — voorste deltaspier","press","8-10",100,
       "Zittend druk je twee dumbbells vanaf schouderhoogte recht omhoog. De basisoefening voor schouderkracht.",
       "Rugleuning gebruiken voor steun, dumbbells niet volledig laten botsen boven je hoofd.",
@@ -598,26 +582,22 @@ const DEFAULT_DATA = [
       "Je houdt de dumbbell verticaal vast (duim naar boven), wat ook je onderarm en de brachialis aanspreekt.",
       "Ellebogen dicht bij je lichaam, pols blijft strak.",
       [A("Cable Hammer Curl","Zelfde grip met een touw aan de kabelmachine, constante spanning.","Ellebogen niet naar voren laten komen.")]),
-    E("w5e6","Concentration Curl","Biceps brachii — piek contractie","curl","10-12",75,
-      "Zittend, met je elleboog tegen de binnenkant van je bovenbeen, curl je een dumbbell omhoog. Je kunt geen momentum gebruiken.",
-      "Elleboog blijft tegen je been gedrukt, alleen je onderarm beweegt.",
-      [A("Preacher Curl","Met je arm op een schuine steun curl je een stang of dumbbell omhoog.","Bovenarm blijft op de steun, volledig strekken onderaan.")]),
     E("w5e7","Tricep Dip Machine","Triceps brachii","extension","10-12",75,
       "Zittend in een machine duw je een handvat naar beneden met beide armen. Stabiel en zwaar te doseren.",
       "Ellebogen naast je lichaam, volledig strekken onderaan.",
       [A("Bench Dip","Dips met je handen achter je op een bank.","Ellebogen naar achteren, niet te diep zakken.","10-15")]),
-    E("w5e8","Dumbbell Overhead Extension","Triceps — lange kop","extension","10-12",75,
-      "Met één of twee dumbbells boven je hoofd laat je het gewicht achter je nek zakken en strek je weer. Lange rek op je triceps.",
-      "Ellebogen dicht bij je hoofd, gewicht achter je nek laten zakken.",
-      [A("Overhead Cable Tricep Extension","Zelfde beweging aan de kabel.","Ellebogen wijzen naar voren en blijven naast je hoofd.")]),
+    E("w5e8","Overhead Cable Tricep Extension","Triceps — lange kop","extension","10-12",75,
+      "Met je rug naar de kabelmachine strek je een touw-handvat van achter je hoofd naar boven. Lange rek op de lange kop van je triceps.",
+      "Ellebogen wijzen naar voren en blijven naast je hoofd.",
+      [A("Dumbbell Overhead Extension","Zelfde beweging met één of twee dumbbells in plaats van kabel.","Ellebogen dicht bij je hoofd, gewicht achter je nek laten zakken.")]),
     E("w5e9","Weighted Plank","Abs — core, statisch","extension","tot falen (sec)",75,
       "Plank op je onderarmen met een schijf op je rug. Je houdt vol tot je houding niet meer netjes blijft. Noteer eventueel je tijd bij het gewichtveld.",
       "Bekken ingekanteld, lichaam als een plank, niet in een holle rug zakken.",
       [A("Plank","Zelfde plank zonder extra gewicht.","Billen aanspannen, adem rustig door.","tot falen (sec)")]),
-    E("w5e10","Dumbbell Side Bend","Abs — Obliques","raise","12-15 p/kant",75,
-      "Staand met een dumbbell in één hand buig je zijwaarts naar beneden en kom je weer omhoog. Traint je schuine buikspieren.",
-      "Alleen zijwaarts bewegen, niet naar voren of achteren leunen.",
-      [A("Cable Side Bend","Zelfde beweging aan een lage kabel, constante spanning.","Heupen stil, beweging uit je zij.","12-15 p/kant")]),
+    E("w5e10","Sit-up","Abs — Rectus abdominis","curl","10-15",75,
+      "Liggend op je rug rol je je bovenlichaam omhoog richting je knieën. Ga door tot je geen nette herhaling meer haalt.",
+      "Rol rustig omhoog, niet rukken aan je nek, armen gekruist op je borst.",
+      [A("Decline Sit-up","Zelfde sit-up op een schuine bank, zwaarder.","Rustig tempo, niet rukken aan je nek.","10-15")]),
     C("w5e11","Treadmill Run","Cooling down met rustig hardlopen op de loopband, 10 tot 12 minuten.","Praat-tempo, adem door je neus.", CARDIO_ALTS.run)
   ]}
 ];
